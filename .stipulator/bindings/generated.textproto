@@ -1,0 +1,20 @@
+# proto-file: proto/stipulator/v1/records.proto
+# proto-message: stipulator.v1.BindingSet
+
+bindings {
+  requirement_id: "REQ-generated-wire"
+  content_hash: "d27785fb08ac924541116bb6c3ea834c487b10ecfaa2e3236f0442fc09580ed1"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go/cmd/viesgen.generate"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "ba3eacb9fee587e2c459fae89e14e710271b795edfb8cd28066470946aac04c3"
+}
+
+bindings {
+  requirement_id: "REQ-generated-wire"
+  content_hash: "d27785fb08ac924541116bb6c3ea834c487b10ecfaa2e3236f0442fc09580ed1"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go/cmd/viesgen.TestGeneratedFilesAreCurrent"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "0c276b8772d93bf7ef611888d0888eeb30ddb4e34121382be9c6012f5c7471c9"
+}

@@ -1,0 +1,47 @@
+# proto-file: proto/stipulator/v1/records.proto
+# proto-message: stipulator.v1.BindingSet
+
+bindings {
+  requirement_id: "REQ-error-envelope"
+  content_hash: "daa0c7e89842f9ee37ff399b382b302abe1c0fc515be5dfb1b060fda31291c02"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.doOnce"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "be5419884fd3128a2af821d97ea9bb8c483bc4d7e0e65aea18b0c907669bc735"
+}
+
+bindings {
+  requirement_id: "REQ-error-envelope"
+  content_hash: "daa0c7e89842f9ee37ff399b382b302abe1c0fc515be5dfb1b060fda31291c02"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestEnvelopeOnNon200Status"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "b9f5d9c874f76ad9e25f79cba3ef7095d7b41d6b704eb3fad8b2f79b07b36126"
+}
+
+bindings {
+  requirement_id: "REQ-error-envelope"
+  content_hash: "daa0c7e89842f9ee37ff399b382b302abe1c0fc515be5dfb1b060fda31291c02"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestCheckServiceFailureIsErrorNotInvalid"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "d958f9f3e96c79f8c2a263b7e418edea46f56e55ebdff168072f0d5710fcd194"
+}
+
+bindings {
+  requirement_id: "REQ-error-classes"
+  content_hash: "d5e8e2ad013893543127a0c3fed6c190d3beeb670e95a98e1a757de27bd0cec0"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.ServiceError"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "6eeb90f64576ea07c75cace6c090f49354bdddaa325aa6651aa2566364473094"
+}
+
+bindings {
+  requirement_id: "REQ-error-classes"
+  content_hash: "d5e8e2ad013893543127a0c3fed6c190d3beeb670e95a98e1a757de27bd0cec0"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestServiceErrorClassification"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "ad6af4680da8f965aed68b2523579ca7c7cded0120654664a0a703aabe854dc5"
+}

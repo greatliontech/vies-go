@@ -1,0 +1,74 @@
+# proto-file: proto/stipulator/v1/records.proto
+# proto-message: stipulator.v1.BindingSet
+
+bindings {
+  requirement_id: "REQ-cache"
+  content_hash: "c83dfd4c864cf57f8433d06b1e55d72035efb4856b07a5dc9a972cd31967a542"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.CheckVAT"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "c2e27090458e7e174bd7bce9065d084187b0ecc3092ccb9ddf5611f059af0047"
+}
+
+bindings {
+  requirement_id: "REQ-cache"
+  content_hash: "c83dfd4c864cf57f8433d06b1e55d72035efb4856b07a5dc9a972cd31967a542"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestCacheServesSecondCall"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "aecc3fcdef61249c67932f9c3a917b96a7aaede5135fdeb0cea387b22bae57cd"
+}
+
+bindings {
+  requirement_id: "REQ-cache-expiry"
+  content_hash: "9f9aae32231101dddffafbfdfb6d073785e80ce0045c4580f5c0a098f3895798"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.ttlCache.get"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "9945616dda33ab6f350327cef6a6259e3ef09f63b137cd069466192e7c51b256"
+}
+
+bindings {
+  requirement_id: "REQ-cache-expiry"
+  content_hash: "9f9aae32231101dddffafbfdfb6d073785e80ce0045c4580f5c0a098f3895798"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestCacheExpiry"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "398b6a65de8e208468cd9439a7788ac0a051a0e049ce48f753652ad399201b0e"
+}
+
+bindings {
+  requirement_id: "REQ-cache-no-failures"
+  content_hash: "eaa9e0cedc4da0e25a639a9f1ed8430766e9c097a30d0e4ca587735f1d180f61"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.CheckVAT"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "c2e27090458e7e174bd7bce9065d084187b0ecc3092ccb9ddf5611f059af0047"
+}
+
+bindings {
+  requirement_id: "REQ-cache-no-failures"
+  content_hash: "eaa9e0cedc4da0e25a639a9f1ed8430766e9c097a30d0e4ca587735f1d180f61"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestCacheNeverStoresErrors"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "4d5164a9b5f60dc9debde760b0aa9042e74eeb9157902137ecbaa09cfc93ae3d"
+}
+
+bindings {
+  requirement_id: "REQ-cache-raw-bypass"
+  content_hash: "5d10f08a44ac1d1ab5841ae0dae8b017d6944d895086e592cf7d4851d776dcd9"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.CheckVAT"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "c2e27090458e7e174bd7bce9065d084187b0ecc3092ccb9ddf5611f059af0047"
+}
+
+bindings {
+  requirement_id: "REQ-cache-raw-bypass"
+  content_hash: "5d10f08a44ac1d1ab5841ae0dae8b017d6944d895086e592cf7d4851d776dcd9"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestConsultationBypassesCache"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "d01532a63cac1d9fa5753f1ee0f41815087b2e9f3de511df94b4713a1bcdfae5"
+}

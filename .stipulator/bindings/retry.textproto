@@ -1,0 +1,65 @@
+# proto-file: proto/stipulator/v1/records.proto
+# proto-message: stipulator.v1.BindingSet
+
+bindings {
+  requirement_id: "REQ-retry"
+  content_hash: "c61e9008bdffb49d2655a8dcf8ebe70d9a700d306effde406c222fafccff37e5"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.doJSON"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "8df53df661e028d7ee2c51d898f522a7db45437d1f8f75fa169c57ffe178ad78"
+}
+
+bindings {
+  requirement_id: "REQ-retry"
+  content_hash: "c61e9008bdffb49d2655a8dcf8ebe70d9a700d306effde406c222fafccff37e5"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestTransientErrorRetriedThenSucceeds"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "7bca41683edf14e011817da96c16e7981dc88d5c35b6ac66c7e96d607c0f7dad"
+}
+
+bindings {
+  requirement_id: "REQ-retry"
+  content_hash: "c61e9008bdffb49d2655a8dcf8ebe70d9a700d306effde406c222fafccff37e5"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPermanentErrorNotRetried"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "c6e06b17e08036130b5b10afef0dd7dce17b0611aa258d52da516a6206ca8b4b"
+}
+
+bindings {
+  requirement_id: "REQ-retry"
+  content_hash: "c61e9008bdffb49d2655a8dcf8ebe70d9a700d306effde406c222fafccff37e5"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestRetriesExhausted"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "444f2eaba0cb58659be1f04f3376053f89ff2824f81cf841e7d4d68ff06f4f7a"
+}
+
+bindings {
+  requirement_id: "REQ-retry"
+  content_hash: "c61e9008bdffb49d2655a8dcf8ebe70d9a700d306effde406c222fafccff37e5"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestUnknownServiceCodeIsPermanent"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "0260e0e6f4351fa5bd19571a4f477b75bd23846b428f8b65a5b11f64f5b94220"
+}
+
+bindings {
+  requirement_id: "REQ-retry-context"
+  content_hash: "8b10e3b26ded8a407d91238217f57fec827b38f1d6e79b6360ee1a3326b0a06e"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.backoff"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "fd1d90dfcc8a65332e4d016c72d57d8a7d8e597410f25983b6fe50918821a31a"
+}
+
+bindings {
+  requirement_id: "REQ-retry-context"
+  content_hash: "8b10e3b26ded8a407d91238217f57fec827b38f1d6e79b6360ee1a3326b0a06e"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestContextCancellationAbortsRetries"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "3f84d78fd55ce7c22660e5de73e1b6352a4a9827c15357a0a880cb623e472acb"
+}

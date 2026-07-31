@@ -1,0 +1,20 @@
+# proto-file: proto/stipulator/v1/records.proto
+# proto-message: stipulator.v1.BindingSet
+
+bindings {
+  requirement_id: "REQ-rate-limit"
+  content_hash: "60d008bf48a2ab060f7b42fdc7a5d0a63a30b0fe0838ea56927687536a13b55a"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.doOnce"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "be5419884fd3128a2af821d97ea9bb8c483bc4d7e0e65aea18b0c907669bc735"
+}
+
+bindings {
+  requirement_id: "REQ-rate-limit"
+  content_hash: "60d008bf48a2ab060f7b42fdc7a5d0a63a30b0fe0838ea56927687536a13b55a"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestRateLimitBoundsConcurrentCalls"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "273b2d182eb53e378154fe99da141c9ce289db6788d80d557e7560347abb838a"
+}

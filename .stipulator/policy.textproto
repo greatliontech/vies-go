@@ -1,0 +1,28 @@
+# proto-file: proto/stipulator/v1/policy.proto
+# proto-message: stipulator.v1.TestPolicy
+
+invocations {
+  name: "default"
+  timeout {
+    seconds: 7200
+  }
+  go {
+    packages: "./..."
+    race: false
+    plain_witness: true
+    args: "-test.timeout=30m"
+  }
+}
+invocations {
+  name: "viesgen"
+  timeout {
+    seconds: 1800
+  }
+  go {
+    module_root: "cmd/viesgen"
+    packages: "./..."
+    race: false
+    plain_witness: true
+    args: "-test.timeout=10m"
+  }
+}

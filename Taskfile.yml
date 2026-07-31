@@ -1,0 +1,15 @@
+version: "3"
+
+tasks:
+  gen:
+    desc: Regenerate gen_*.go from the vendored spec
+    cmds:
+      - go run ./cmd/viesgen
+
+  test:
+    desc: Run all tests (both modules)
+    cmds:
+      - go vet ./...
+      - go test ./...
+      - go -C cmd/viesgen vet ./...
+      - go -C cmd/viesgen test ./...

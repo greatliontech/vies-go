@@ -1,0 +1,29 @@
+# proto-file: proto/stipulator/v1/records.proto
+# proto-message: stipulator.v1.BindingSet
+
+bindings {
+  requirement_id: "REQ-input-normalization"
+  content_hash: "8482a352e14d7f73da755fcf9e28dd2cfdc7b7c51f3d6d8ca7130f336a9e07e7"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.normalizeInput"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "24253598639214e7629045b9cf25766de31ae5f79277c3a245c382bb984fc54e"
+}
+
+bindings {
+  requirement_id: "REQ-input-normalization"
+  content_hash: "8482a352e14d7f73da755fcf9e28dd2cfdc7b7c51f3d6d8ca7130f336a9e07e7"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestInputNormalization"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "860bbda8a45d1d3a9622cd16eb9aa3f9d098b7d2aa5c97759f2b140f42758477"
+}
+
+bindings {
+  requirement_id: "REQ-input-normalization"
+  content_hash: "8482a352e14d7f73da755fcf9e28dd2cfdc7b7c51f3d6d8ca7130f336a9e07e7"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestInvalidInputFailsLocally"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "52d42d6e573603991c5a02953480ce3dcc71c6ee3371688eecb17a37840ea455"
+}

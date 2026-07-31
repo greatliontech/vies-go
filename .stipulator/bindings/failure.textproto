@@ -1,0 +1,20 @@
+# proto-file: proto/stipulator/v1/records.proto
+# proto-message: stipulator.v1.BindingSet
+
+bindings {
+  requirement_id: "REQ-failure-not-verdict"
+  content_hash: "e83e162a2f6525b8926ae4845f64d7256383956abd43c844a096fc3c70586014"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.CheckVAT"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "c2e27090458e7e174bd7bce9065d084187b0ecc3092ccb9ddf5611f059af0047"
+}
+
+bindings {
+  requirement_id: "REQ-failure-not-verdict"
+  content_hash: "e83e162a2f6525b8926ae4845f64d7256383956abd43c844a096fc3c70586014"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestCheckServiceFailureIsErrorNotInvalid"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "d958f9f3e96c79f8c2a263b7e418edea46f56e55ebdff168072f0d5710fcd194"
+}

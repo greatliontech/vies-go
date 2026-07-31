@@ -1,0 +1,20 @@
+# proto-file: proto/stipulator/v1/records.proto
+# proto-message: stipulator.v1.BindingSet
+
+bindings {
+  requirement_id: "REQ-http-error"
+  content_hash: "db57fb2eb9f05b91ed897c56b35133edf2c013ba8255994f22c8b5e11f3d2c61"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.doOnce"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "be5419884fd3128a2af821d97ea9bb8c483bc4d7e0e65aea18b0c907669bc735"
+}
+
+bindings {
+  requirement_id: "REQ-http-error"
+  content_hash: "db57fb2eb9f05b91ed897c56b35133edf2c013ba8255994f22c8b5e11f3d2c61"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestHTTP4xxNotRetried"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "e0dc8ee80b36206fcc34bd3d162aad37e6d1677cb85756e2ec29592f1e19c8ff"
+}
