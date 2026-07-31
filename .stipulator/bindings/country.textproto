@@ -1,0 +1,47 @@
+# proto-file: proto/stipulator/v1/records.proto
+# proto-message: stipulator.v1.BindingSet
+
+bindings {
+  requirement_id: "REQ-country-enum"
+  content_hash: "cc33bdd5ea053110debdc54e90c04e0855ef4eaa6cd8c8552431c0d1e35b685f"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.CountryCode.String"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "9e83089a3b63d200a0ea7ada81b459a4507f9d43801827936637e7e196a7211d"
+}
+
+bindings {
+  requirement_id: "REQ-country-enum"
+  content_hash: "cc33bdd5ea053110debdc54e90c04e0855ef4eaa6cd8c8552431c0d1e35b685f"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestCountryCodeString"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "5a4e68ceb031e66fb0e208a2a9f6dede666aa40ddd161fef78c08d8df0899b0b"
+}
+
+bindings {
+  requirement_id: "REQ-country-enum"
+  content_hash: "cc33bdd5ea053110debdc54e90c04e0855ef4eaa6cd8c8552431c0d1e35b685f"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestParseCountryCode"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "caec82a45d7b58b86d5c8e9e01a5178b52fdff9500354543ffbccc9cfbee8101"
+}
+
+bindings {
+  requirement_id: "REQ-country-parse"
+  content_hash: "652fe5c2708487adef23b5c872c2f76465e9401d4778ed619fee90c24d1e80ef"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.ParseCountryCode"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "cc32a91b59c2ea793b53645b50d6504212317cf2ea896eeced5261073dc8b6d8"
+}
+
+bindings {
+  requirement_id: "REQ-country-parse"
+  content_hash: "652fe5c2708487adef23b5c872c2f76465e9401d4778ed619fee90c24d1e80ef"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestParseCountryCode"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "caec82a45d7b58b86d5c8e9e01a5178b52fdff9500354543ffbccc9cfbee8101"
+}

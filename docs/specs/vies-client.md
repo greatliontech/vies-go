@@ -90,9 +90,27 @@ cache.
 served from the cache, so a consultation always obtains its own fresh
 `requestIdentifier`.
 
-**REQ-input-normalization** (behavior): `CheckVAT` MUST uppercase the
-country code and the VAT number, accept `GR` as an alias for `EL`, strip
-spaces, tabs, dots, hyphens, and one leading country-code prefix from the
-VAT number, accept exactly the 27 EU member-state codes plus `XI`, and
-reject anything else (including `GB`, post-Brexit) locally with
-`ErrInvalidInput` before any network request.
+**REQ-country-enum** (behavior): `CountryCode` MUST enumerate exactly the
+27 EU member-state codes (`EL` for Greece) plus `XI`, with `String()`
+returning the two-letter uppercase code the service accepts and every
+other value of the type invalid.
+
+**REQ-country-parse** (behavior): `ParseCountryCode` MUST map
+case-insensitive input with surrounding whitespace to the matching code,
+accept `GR` as an alias for `EL`, and reject anything else (including
+`GB`, post-Brexit) with `ErrInvalidInput`.
+
+**REQ-vat-split** (behavior): `ParseVATNumber` MUST split a full VAT
+identifier — a country prefix followed by the national number, matched
+case-insensitively with spaces, tabs, dots, and hyphens ignored and `GR`
+accepted as an alias for `EL` — into its `CountryCode` and normalized
+number, rejecting a missing or unserved prefix and an empty remainder with
+`ErrInvalidInput`.
+
+**REQ-input-normalization** (behavior): `CheckVAT` MUST reject an invalid
+`CountryCode` value locally with `ErrInvalidInput` and normalize the VAT
+number before sending — uppercased, stripped of spaces, tabs, dots, and
+hyphens, one leading country-code prefix removed (the country's own code,
+or either spelling for Greece), an empty remainder rejected locally — so
+that no network request is spent on input the service is certain to
+reject.

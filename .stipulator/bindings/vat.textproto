@@ -1,0 +1,20 @@
+# proto-file: proto/stipulator/v1/records.proto
+# proto-message: stipulator.v1.BindingSet
+
+bindings {
+  requirement_id: "REQ-vat-split"
+  content_hash: "4643e6f3224ea7e2e1ca1ee8017ab76a7bd8f862f0a1bdef979c9c0712c62dc6"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.ParseVATNumber"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "2678c8c9a1276c2e67f6ed6c3fa096e640d1144e16a453f3edfc709597df3caa"
+}
+
+bindings {
+  requirement_id: "REQ-vat-split"
+  content_hash: "4643e6f3224ea7e2e1ca1ee8017ab76a7bd8f862f0a1bdef979c9c0712c62dc6"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestParseVATNumber"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "26a72558eb0f19d64c396b2e0491ba0d00038308d2b4516a6e9c26ffd45bbd5e"
+}

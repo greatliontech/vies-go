@@ -7,7 +7,7 @@ bindings {
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.Client.CheckVAT"
   role: BINDING_ROLE_IMPLEMENTS
-  shape_hash: "c2e27090458e7e174bd7bce9065d084187b0ecc3092ccb9ddf5611f059af0047"
+  shape_hash: "302ab6e23fecc90e10dae1ed38021547a31860a72e0e93ffc7fa6df5e20d1ac7"
 }
 
 bindings {

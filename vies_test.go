@@ -58,7 +58,7 @@ func TestCheckDecodesResult(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	res, err := testClient(srv).CheckVAT(context.Background(), "BE", "0417497106")
+	res, err := testClient(srv).CheckVAT(context.Background(), BE, "0417497106")
 	if err != nil {
 		t.Fatalf("CheckVAT: %v", err)
 	}
@@ -86,7 +86,7 @@ func TestCheckServiceFailureIsErrorNotInvalid(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	res, err := testClient(srv, WithoutRetries()).CheckVAT(context.Background(), "DE", "999999999")
+	res, err := testClient(srv, WithoutRetries()).CheckVAT(context.Background(), DE, "999999999")
 	if res != nil {
 		t.Fatalf("result = %+v, want nil: a service failure must never carry a validity verdict", res)
 	}
@@ -110,7 +110,7 @@ func TestPermanentErrorNotRetried(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	_, err := testClient(srv).CheckVAT(context.Background(), "DE", "999999999")
+	_, err := testClient(srv).CheckVAT(context.Background(), DE, "999999999")
 	if !errors.Is(err, ErrInvalidInput) {
 		t.Fatalf("err = %v, want ErrInvalidInput", err)
 	}
@@ -127,7 +127,7 @@ func TestUnknownServiceCodeIsPermanent(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	_, err := testClient(srv).CheckVAT(context.Background(), "DE", "999999999")
+	_, err := testClient(srv).CheckVAT(context.Background(), DE, "999999999")
 	se, ok := errors.AsType[*ServiceError](err)
 	if !ok {
 		t.Fatalf("err = %v, want *ServiceError", err)
@@ -151,7 +151,7 @@ func TestTransientErrorRetriedThenSucceeds(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	res, err := testClient(srv).CheckVAT(context.Background(), "BE", "0417497106")
+	res, err := testClient(srv).CheckVAT(context.Background(), BE, "0417497106")
 	if err != nil {
 		t.Fatalf("CheckVAT: %v", err)
 	}
@@ -171,7 +171,7 @@ func TestRetriesExhausted(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	_, err := testClient(srv, WithRetries(3)).CheckVAT(context.Background(), "BE", "0417497106")
+	_, err := testClient(srv, WithRetries(3)).CheckVAT(context.Background(), BE, "0417497106")
 	he, ok := errors.AsType[*HTTPError](err)
 	if !ok {
 		t.Fatalf("err = %v, want *HTTPError", err)
@@ -192,7 +192,7 @@ func TestHTTP4xxNotRetried(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	_, err := testClient(srv).CheckVAT(context.Background(), "BE", "0417497106")
+	_, err := testClient(srv).CheckVAT(context.Background(), BE, "0417497106")
 	if _, ok := errors.AsType[*HTTPError](err); !ok {
 		t.Fatalf("err = %v, want *HTTPError", err)
 	}
@@ -208,7 +208,7 @@ func TestEnvelopeOnNon200Status(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	_, err := testClient(srv).CheckVAT(context.Background(), "BE", "0417497106")
+	_, err := testClient(srv).CheckVAT(context.Background(), BE, "0417497106")
 	se, ok := errors.AsType[*ServiceError](err)
 	if !ok {
 		t.Fatalf("err = %v (%T), want *ServiceError: the failure envelope is declared for 400/500 too", err, err)
@@ -270,7 +270,7 @@ func TestRateLimitBoundsConcurrentCalls(t *testing.T) {
 	var wg sync.WaitGroup
 	for range 4 {
 		wg.Go(func() {
-			if _, err := c.CheckVAT(context.Background(), "BE", "0417497106"); err != nil {
+			if _, err := c.CheckVAT(context.Background(), BE, "0417497106"); err != nil {
 				t.Errorf("CheckVAT: %v", err)
 			}
 		})
@@ -291,7 +291,7 @@ func TestCacheServesSecondCall(t *testing.T) {
 
 	c := testClient(srv)
 	for range 2 {
-		res, err := c.CheckVAT(context.Background(), "BE", "0417497106")
+		res, err := c.CheckVAT(context.Background(), BE, "0417497106")
 		if err != nil {
 			t.Fatalf("CheckVAT: %v", err)
 		}
@@ -319,13 +319,13 @@ func TestCacheExpiry(t *testing.T) {
 	c.cache = newTTLCache(time.Hour, 10, clock)
 
 	ctx := context.Background()
-	if _, err := c.CheckVAT(ctx, "BE", "0417497106"); err != nil {
+	if _, err := c.CheckVAT(ctx, BE, "0417497106"); err != nil {
 		t.Fatal(err)
 	}
 	mu.Lock()
 	now = now.Add(time.Hour + time.Second)
 	mu.Unlock()
-	if _, err := c.CheckVAT(ctx, "BE", "0417497106"); err != nil {
+	if _, err := c.CheckVAT(ctx, BE, "0417497106"); err != nil {
 		t.Fatal(err)
 	}
 	if n := hits.Load(); n != 2 {
@@ -346,10 +346,10 @@ func TestCacheNeverStoresErrors(t *testing.T) {
 
 	c := testClient(srv, WithoutRetries())
 	ctx := context.Background()
-	if _, err := c.CheckVAT(ctx, "BE", "0417497106"); !errors.Is(err, ErrMSUnavailable) {
+	if _, err := c.CheckVAT(ctx, BE, "0417497106"); !errors.Is(err, ErrMSUnavailable) {
 		t.Fatalf("first call err = %v, want ErrMSUnavailable", err)
 	}
-	res, err := c.CheckVAT(ctx, "BE", "0417497106")
+	res, err := c.CheckVAT(ctx, BE, "0417497106")
 	if err != nil {
 		t.Fatalf("second call: %v", err)
 	}
@@ -372,7 +372,7 @@ func TestConsultationBypassesCache(t *testing.T) {
 	c := testClient(srv)
 	ctx := context.Background()
 	// Prime the cache with a plain check.
-	if _, err := c.CheckVAT(ctx, "BE", "0417497106"); err != nil {
+	if _, err := c.CheckVAT(ctx, BE, "0417497106"); err != nil {
 		t.Fatal(err)
 	}
 	req := CheckVATRequest{
@@ -391,22 +391,95 @@ func TestConsultationBypassesCache(t *testing.T) {
 	}
 }
 
-func TestInputNormalization(t *testing.T) {
-	tests := []struct {
-		country, number string
-		wantCC, wantNum string
+func TestParseCountryCode(t *testing.T) {
+	// Every enumerated code round-trips through its string form.
+	for c := AT; c <= XI; c++ {
+		got, err := ParseCountryCode(c.String())
+		if err != nil || got != c {
+			t.Errorf("ParseCountryCode(%q) = %v, %v; want %v", c.String(), got, err, c)
+		}
+	}
+	for _, tt := range []struct {
+		in   string
+		want CountryCode
 	}{
-		{"be", "0417.497.106", "BE", "0417497106"},
-		{"BE", "BE 0417497106", "BE", "0417497106"},
-		{" BE ", "0417-497-106", "BE", "0417497106"},
-		{"BE", "0417\t497 106", "BE", "0417497106"},
-		{"GR", "GR123456789", "EL", "123456789"},
-		{"gr", "el123456789", "EL", "123456789"},
-		{"AT", "atu12345678", "AT", "U12345678"},
+		{"be", BE},
+		{" BE ", BE},
+		{"GR", EL},
+		{"gr", EL},
+		{"xi", XI},
+	} {
+		got, err := ParseCountryCode(tt.in)
+		if err != nil || got != tt.want {
+			t.Errorf("ParseCountryCode(%q) = %v, %v; want %v", tt.in, got, err, tt.want)
+		}
+	}
+	for _, in := range []string{"", "XX", "GB", "B", "BEL", "12"} {
+		if got, err := ParseCountryCode(in); !errors.Is(err, ErrInvalidInput) {
+			t.Errorf("ParseCountryCode(%q) = %v, %v; want ErrInvalidInput", in, got, err)
+		}
+	}
+}
+
+func TestCountryCodeString(t *testing.T) {
+	if BE.String() != "BE" || EL.String() != "EL" || XI.String() != "XI" {
+		t.Errorf("String() mismatches: %s %s %s", BE, EL, XI)
+	}
+	if got := CountryCode(0).String(); got != "CountryCode(0)" {
+		t.Errorf("zero value String() = %q", got)
+	}
+	if got := CountryCode(200).String(); got != "CountryCode(200)" {
+		t.Errorf("out-of-range String() = %q", got)
+	}
+}
+
+func TestParseVATNumber(t *testing.T) {
+	for _, tt := range []struct {
+		in      string
+		country CountryCode
+		num     string
+	}{
+		{"BE0417497106", BE, "0417497106"},
+		{"be 0417.497.106", BE, "0417497106"},
+		{"GR123456789", EL, "123456789"},
+		{"el-12345678 9", EL, "123456789"},
+		{"ATU12345678", AT, "U12345678"},
+		{"NL123456789B01", NL, "123456789B01"},
+		// The minimum full identifier: prefix plus a one-character number.
+		{"BE1", BE, "1"},
+	} {
+		country, num, err := ParseVATNumber(tt.in)
+		if err != nil || country != tt.country || num != tt.num {
+			t.Errorf("ParseVATNumber(%q) = %v, %q, %v; want %v, %q",
+				tt.in, country, num, err, tt.country, tt.num)
+		}
+	}
+	for _, in := range []string{"", "B", "BE", "BE ", "XX123456789", "GB123456789", "123456789"} {
+		if _, _, err := ParseVATNumber(in); !errors.Is(err, ErrInvalidInput) {
+			t.Errorf("ParseVATNumber(%q) err = %v, want ErrInvalidInput", in, err)
+		}
+	}
+}
+
+func TestVATNumberNormalization(t *testing.T) {
+	tests := []struct {
+		country CountryCode
+		number  string
+		wantNum string
+	}{
+		{BE, "0417.497.106", "0417497106"},
+		{BE, "BE 0417497106", "0417497106"},
+		{BE, "0417-497-106", "0417497106"},
+		{BE, "0417\t497 106", "0417497106"},
+		{EL, "GR123456789", "123456789"},
+		{EL, "el123456789", "123456789"},
+		{AT, "atu12345678", "U12345678"},
 		// A doubled prefix is stripped exactly once.
-		{"DE", "DEDE123456789", "DE", "DE123456789"},
+		{DE, "DEDE123456789", "DE123456789"},
 		// The GR/EL alias never strips both spellings.
-		{"GR", "ELGR123456789", "EL", "GR123456789"},
+		{EL, "ELGR123456789", "GR123456789"},
+		// The GR alias is only a prefix for Greece.
+		{DE, "GR123456789", "GR123456789"},
 	}
 	for _, tt := range tests {
 		var got CheckVATRequest
@@ -417,11 +490,11 @@ func TestInputNormalization(t *testing.T) {
 			fmt.Fprint(w, validCheckBody)
 		}))
 		if _, err := testClient(srv).CheckVAT(context.Background(), tt.country, tt.number); err != nil {
-			t.Errorf("CheckVAT(%q, %q): %v", tt.country, tt.number, err)
+			t.Errorf("CheckVAT(%v, %q): %v", tt.country, tt.number, err)
 		}
-		if got.CountryCode != tt.wantCC || got.VATNumber != tt.wantNum {
-			t.Errorf("CheckVAT(%q, %q) sent (%q, %q), want (%q, %q)",
-				tt.country, tt.number, got.CountryCode, got.VATNumber, tt.wantCC, tt.wantNum)
+		if got.CountryCode != tt.country.String() || got.VATNumber != tt.wantNum {
+			t.Errorf("CheckVAT(%v, %q) sent (%q, %q), want (%q, %q)",
+				tt.country, tt.number, got.CountryCode, got.VATNumber, tt.country.String(), tt.wantNum)
 		}
 		srv.Close()
 	}
@@ -435,17 +508,19 @@ func TestInvalidInputFailsLocally(t *testing.T) {
 	defer srv.Close()
 
 	c := testClient(srv)
-	for _, tt := range []struct{ country, number string }{
-		{"XX", "123456789"},
-		{"GB", "123456789"}, // post-Brexit: GB is not served
-		{"", "123456789"},
-		{"DE", ""},
-		{"DE", " .- "},
-		{"DE", "DE"}, // nothing left after prefix strip
+	for _, tt := range []struct {
+		country CountryCode
+		number  string
+	}{
+		{CountryCode(0), "123456789"},   // zero value is invalid
+		{CountryCode(200), "123456789"}, // out of range is invalid
+		{DE, ""},
+		{DE, " .- "},
+		{DE, "DE"}, // nothing left after prefix strip
 	} {
 		_, err := c.CheckVAT(context.Background(), tt.country, tt.number)
 		if !errors.Is(err, ErrInvalidInput) {
-			t.Errorf("CheckVAT(%q, %q) err = %v, want ErrInvalidInput", tt.country, tt.number, err)
+			t.Errorf("CheckVAT(%v, %q) err = %v, want ErrInvalidInput", tt.country, tt.number, err)
 		}
 	}
 	if n := hits.Load(); n != 0 {
@@ -500,7 +575,7 @@ func TestContextCancellationAbortsRetries(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan error, 1)
 	go func() {
-		_, err := c.CheckVAT(ctx, "BE", "0417497106")
+		_, err := c.CheckVAT(ctx, BE, "0417497106")
 		done <- err
 	}()
 	// Let the first attempt land, then cancel during backoff.
@@ -553,7 +628,7 @@ func TestHTTPClientTimeoutRetried(t *testing.T) {
 	defer srv.Close()
 
 	c := testClient(srv, WithHTTPClient(&http.Client{Timeout: 60 * time.Millisecond}))
-	res, err := c.CheckVAT(context.Background(), "BE", "0417497106")
+	res, err := c.CheckVAT(context.Background(), BE, "0417497106")
 	if err != nil {
 		t.Fatalf("CheckVAT after transport timeout: %v", err)
 	}
@@ -583,7 +658,7 @@ func TestBodyReadTimeoutRetried(t *testing.T) {
 	defer srv.Close()
 
 	c := testClient(srv, WithHTTPClient(&http.Client{Timeout: 60 * time.Millisecond}))
-	res, err := c.CheckVAT(context.Background(), "BE", "0417497106")
+	res, err := c.CheckVAT(context.Background(), BE, "0417497106")
 	if err != nil {
 		t.Fatalf("CheckVAT after body-read timeout: %v", err)
 	}
@@ -602,7 +677,7 @@ func TestEnvelopeRequiresExplicitActionSucceedFalse(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	_, err := testClient(srv).CheckVAT(context.Background(), "BE", "0417497106")
+	_, err := testClient(srv).CheckVAT(context.Background(), BE, "0417497106")
 	if _, ok := errors.AsType[*ServiceError](err); ok {
 		t.Fatalf("err = %v, wrongly parsed as the failure envelope without actionSucceed:false", err)
 	}
@@ -623,13 +698,13 @@ func TestRateLimitWaitRespectsContext(t *testing.T) {
 	// 0.01 req/s, burst 1: the first call consumes the burst; the second
 	// cannot be admitted within its 50 ms deadline and must fail fast.
 	c := New(WithBaseURL(srv.URL), WithoutCache(), WithoutRetries(), WithRateLimit(0.01, 1))
-	if _, err := c.CheckVAT(context.Background(), "BE", "0417497106"); err != nil {
+	if _, err := c.CheckVAT(context.Background(), BE, "0417497106"); err != nil {
 		t.Fatal(err)
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
 	defer cancel()
 	start := time.Now()
-	_, err := c.CheckVAT(ctx, "BE", "0417497106")
+	_, err := c.CheckVAT(ctx, BE, "0417497106")
 	if err == nil {
 		t.Fatal("second call succeeded, want limiter admission failure")
 	}
