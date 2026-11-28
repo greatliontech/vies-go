@@ -3,7 +3,8 @@
 
 bindings {
   requirement_id: "REQ-rate-limit"
-  content_hash: "60d008bf48a2ab060f7b42fdc7a5d0a63a30b0fe0838ea56927687536a13b55a"
+  content_hash: "6e931201f7cf50cfc40a3b3686bebe7241ee8ef9fdbd4a9e0056bb9c1b002ffe"
+  source_hash: "37ed374716311273680c702420e5eecea24ad1fedab47de7b5f0d6a42c88293c"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.Client.doOnce"
   role: BINDING_ROLE_IMPLEMENTS
@@ -12,9 +13,20 @@ bindings {
 
 bindings {
   requirement_id: "REQ-rate-limit"
-  content_hash: "60d008bf48a2ab060f7b42fdc7a5d0a63a30b0fe0838ea56927687536a13b55a"
+  content_hash: "6e931201f7cf50cfc40a3b3686bebe7241ee8ef9fdbd4a9e0056bb9c1b002ffe"
+  source_hash: "37ed374716311273680c702420e5eecea24ad1fedab47de7b5f0d6a42c88293c"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestRateLimitBoundsConcurrentCalls"
   role: BINDING_ROLE_TESTS
   shape_hash: "273b2d182eb53e378154fe99da141c9ce289db6788d80d557e7560347abb838a"
+}
+
+bindings {
+  requirement_id: "REQ-rate-limit"
+  content_hash: "6e931201f7cf50cfc40a3b3686bebe7241ee8ef9fdbd4a9e0056bb9c1b002ffe"
+  source_hash: "37ed374716311273680c702420e5eecea24ad1fedab47de7b5f0d6a42c88293c"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestRateLimitWaitRespectsContext"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "deab1294cc97a3516bbebb24a6b2db09874649adb8259a8fe655671540259854"
 }

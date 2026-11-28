@@ -16,9 +16,11 @@ that must not be confused with "invalid number":
   guideline), shared across the client.
 - **Bounded retries**: 3 attempts on transient failures (`MS_UNAVAILABLE`,
   timeouts, concurrency limits, 5xx) with jittered exponential backoff.
-  Permanent failures (invalid input, blocked IP) are never retried.
-- **Result caching**: `CheckVAT` results are cached in memory for 1 hour.
-  The raw endpoint methods always reach the service.
+  Permanent failures (invalid input, invalid requester, blocked IP) are
+  never retried.
+- **Result caching**: `CheckVAT` results (both `Valid: true` and
+  `Valid: false` verdicts) are cached in memory for 1 hour. Consultations
+  and the raw endpoint methods always reach the service.
 
 Every layer is tunable or removable via options.
 
@@ -53,9 +55,16 @@ external input with `vies.ParseCountryCode`, which is case-insensitive,
 accepts `GR` as an alias for `EL`, and rejects anything VIES does not serve
 (including `GB`, post-Brexit) with `ErrInvalidInput`.
 
-The VAT number is normalized before sending. It is uppercased, and spaces,
-dots, hyphens, and a leading country prefix are stripped, so
-`CheckVAT(ctx, vies.BE, "BE 0417.497.106")` works.
+The VAT number is canonicalized via `vies.NormalizeVATNumber` before
+sending: ASCII letters are uppercased, whitespace, hyphens, dots, slashes,
+Unicode dashes, and a leading country prefix are stripped, and malformed
+non-alphanumeric characters are rejected locally with `ErrInvalidInput`, so
+`CheckVAT(ctx, vies.BE, "BE 0417.497.106")` works directly:
+
+```go
+num, err := vies.NormalizeVATNumber(vies.BE, "BE 0417.497.106")
+// num == "0417497106"
+```
 
 For input that carries the country inside the identifier, split it first:
 
@@ -72,23 +81,30 @@ that withhold trader data transmit the placeholder `"---"`.
 
 ### Recorded consultations
 
-Supply your own VAT number via the raw endpoint to receive a
-`RequestIdentifier`, the consultation number that serves as evidence toward
-tax authorities that you verified a counterparty:
+Supply your own EU/XI VAT identification via `CheckVATConsultation` to
+receive a freshly minted `RequestIdentifier`, the consultation number that
+serves as audit evidence toward tax authorities that you verified a
+counterparty. Both target and requester numbers are normalized, and the
+plain-check cache is bypassed so VIES issues a fresh `RequestIdentifier` on
+every call:
 
 ```go
-res, err := client.CheckVATNumber(ctx, vies.CheckVATRequest{
-	CountryCode:              vies.BE.String(),
-	VATNumber:                "0417497106",
-	RequesterMemberStateCode: vies.NL.String(),
-	RequesterNumber:          "123456789B01",
-})
-// res.RequestIdentifier holds the consultation number. Keep it with your records.
+res, err := client.CheckVATConsultation(ctx, vies.BE, "0417497106", vies.NL, "NL123456789B01")
+if errors.Is(err, vies.ErrInvalidRequester) {
+	// Requester VAT number is not enrolled for intra-EU VIES consultations
+	// (e.g. domestic NIF not registered in ROI); fall back to a plain check.
+	res, err = client.CheckVAT(ctx, vies.BE, "0417497106")
+}
+if err != nil {
+	return err
+}
+// res.RequestIdentifier holds the consultation number when issued.
 ```
 
-`CheckVATRequest` also carries optional trader details (name, street, postal
-code, city, company type) for approximate matching. Whether a member state
-processes them is reported per field in the `Trader*Match` response values.
+When supplying optional trader details (name, street, postal code, city,
+company type) for approximate matching, call the generated `CheckVATNumber`
+method directly with a `CheckVATRequest`; per-field matching results are
+reported in the `Trader*Match` response fields.
 
 ### Service status and sandbox
 
@@ -103,9 +119,10 @@ res, err := client.CheckVATTestService(ctx, req) // official test endpoint
 
 ```go
 client := vies.New(
-	vies.WithRateLimit(5, 5),            // stay well under the guideline
-	vies.WithRetries(5),                 // more patience with outages
-	vies.WithCache(24*time.Hour, 50000), // longer TTL, bigger cache
+	vies.WithBaseURL(vies.DefaultBaseURL), // or a test/proxy endpoint
+	vies.WithRateLimit(5, 5),              // stay well under the guideline
+	vies.WithRetries(5),                   // more patience with outages
+	vies.WithCache(24*time.Hour, 50000),   // longer TTL, bigger cache
 	vies.WithHTTPClient(customHTTPClient),
 )
 
@@ -120,10 +137,12 @@ thin := vies.New( // no resilience layer at all
 
 Service failures surface as `*vies.ServiceError` (verbatim upstream code
 plus message, on any HTTP status) and match these sentinels via `errors.Is`:
-`ErrInvalidInput`, `ErrMSUnavailable`, `ErrServiceUnavailable`, `ErrTimeout`,
-`ErrIPBlocked`, `ErrVATBlocked`, `ErrTooManyRequests`. Non-200 responses
-without the failure envelope surface as `*vies.HTTPError`. Both expose
-`Transient() bool`, the same classification the retry layer uses.
+`ErrInvalidInput`, `ErrInvalidRequester`, `ErrMSUnavailable`,
+`ErrServiceUnavailable`, `ErrTimeout`, `ErrIPBlocked`, `ErrVATBlocked`,
+`ErrTooManyRequests`. Unmapped gateway codes (such as `VOW-ERR-*`) remain
+inspectable via `*vies.ServiceError` without matching `ErrInvalidInput`.
+Non-200 responses without the failure envelope surface as `*vies.HTTPError`.
+Both expose `Transient() bool`, the same classification the retry layer uses.
 
 ## Development
 
@@ -133,6 +152,6 @@ without the failure envelope surface as `*vies.HTTPError`. Both expose
   development.
 - `task gen` regenerates `gen_*.go` from the vendored spec (a golden test
   fails if the committed files drift).
-- `task test` runs vet and tests for both modules.
+- `task test` runs vet and `-race` tests for both modules.
 - The behavior contract lives in [docs/specs/vies-client.md](docs/specs/vies-client.md).
-  Requirements are verified against the code with `stipulator check`.
+  Requirements are verified against the code with `stipulator verify`.

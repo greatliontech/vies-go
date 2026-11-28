@@ -3,7 +3,8 @@
 
 bindings {
   requirement_id: "REQ-failure-not-verdict"
-  content_hash: "e83e162a2f6525b8926ae4845f64d7256383956abd43c844a096fc3c70586014"
+  content_hash: "f1be050a1b0593dd2a4a2374ce530efc013f2295289b811b8492b35446e3d0cd"
+  source_hash: "22ecde51bceec3aa1f318cdfadc1c4d5491c3f45354399a77dfc165c98c54c59"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.Client.CheckVAT"
   role: BINDING_ROLE_IMPLEMENTS
@@ -12,9 +13,50 @@ bindings {
 
 bindings {
   requirement_id: "REQ-failure-not-verdict"
-  content_hash: "e83e162a2f6525b8926ae4845f64d7256383956abd43c844a096fc3c70586014"
+  content_hash: "f1be050a1b0593dd2a4a2374ce530efc013f2295289b811b8492b35446e3d0cd"
+  source_hash: "22ecde51bceec3aa1f318cdfadc1c4d5491c3f45354399a77dfc165c98c54c59"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestCheckServiceFailureIsErrorNotInvalid"
   role: BINDING_ROLE_TESTS
   shape_hash: "d958f9f3e96c79f8c2a263b7e418edea46f56e55ebdff168072f0d5710fcd194"
+}
+
+bindings {
+  requirement_id: "REQ-failure-not-verdict"
+  content_hash: "f1be050a1b0593dd2a4a2374ce530efc013f2295289b811b8492b35446e3d0cd"
+  source_hash: "22ecde51bceec3aa1f318cdfadc1c4d5491c3f45354399a77dfc165c98c54c59"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.CheckVATResponse.unmarshalWire"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "b864e23078f1ff779d0c8bd8594cc210b91837e714b3dfa802e719cd636e9f8d"
+}
+
+bindings {
+  requirement_id: "REQ-failure-not-verdict"
+  content_hash: "f1be050a1b0593dd2a4a2374ce530efc013f2295289b811b8492b35446e3d0cd"
+  source_hash: "22ecde51bceec3aa1f318cdfadc1c4d5491c3f45354399a77dfc165c98c54c59"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.StatusInformationResponse.unmarshalWire"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "13778211805d79143c06edc430881bc16044071c64d30eef31d7378db878fc94"
+}
+
+bindings {
+  requirement_id: "REQ-failure-not-verdict"
+  content_hash: "f1be050a1b0593dd2a4a2374ce530efc013f2295289b811b8492b35446e3d0cd"
+  source_hash: "22ecde51bceec3aa1f318cdfadc1c4d5491c3f45354399a77dfc165c98c54c59"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestMissingRequiredFieldsFailClosed"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "4e0d83938d19ff764cb56ea0765277abf0c73dc28f3c2236e3772e06386e5c8e"
+}
+
+bindings {
+  requirement_id: "REQ-failure-not-verdict"
+  content_hash: "f1be050a1b0593dd2a4a2374ce530efc013f2295289b811b8492b35446e3d0cd"
+  source_hash: "22ecde51bceec3aa1f318cdfadc1c4d5491c3f45354399a77dfc165c98c54c59"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestOversizedResponseFailsClosed"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "4ddacf2b1d073bad21320bc1cd5327e22e0c5a3cfea8318b55624c34e334c5b4"
 }

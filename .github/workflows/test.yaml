@@ -1,0 +1,35 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: gofmt
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then echo "gofmt needs to run on:"; echo "$unformatted"; exit 1; fi
+
+      - name: go vet
+        run: |
+          GOWORK=off go vet ./...
+          GOWORK=off go -C cmd/viesgen vet ./...
+
+      - name: go test -race
+        run: |
+          GOWORK=off go test -race -count=1 ./...
+          GOWORK=off go -C cmd/viesgen test -race -count=1 ./...

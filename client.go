@@ -4,7 +4,10 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"io"
+	"math"
 	"math/rand/v2"
 	"net/http"
 	"strings"
@@ -25,13 +28,17 @@ const (
 	DefaultCacheTTL    = time.Hour
 	DefaultCacheSize   = 10000
 
-	defaultBackoffBase = 500 * time.Millisecond
-	defaultBackoffCap  = 5 * time.Second
-	defaultHTTPTimeout = 30 * time.Second
+	defaultBackoffBase         = 500 * time.Millisecond
+	defaultBackoffCap          = 5 * time.Second
+	defaultHTTPTimeout         = 30 * time.Second
+	defaultMaxIdleConnsPerHost = 16
 
-	// maxResponseBytes bounds how much of a response body is read; VIES
-	// responses are well under 1 MiB.
-	maxResponseBytes = 1 << 20
+	// maxResponseBytes bounds a valid response body; VIES responses are well
+	// under 1 MiB, and bodies exceeding this cap fail closed rather than
+	// decoding truncated JSON.
+	maxResponseBytes      = 1 << 20
+	maxErrorBodyBytes     = 4096
+	maxResponseDrainBytes = 8192
 )
 
 // Client is a VIES API client. It is safe for concurrent use; the rate
@@ -49,9 +56,15 @@ type Client struct {
 // Option configures a Client.
 type Option func(*Client)
 
-// WithHTTPClient replaces the default HTTP client (which has a 30 s timeout).
+// WithHTTPClient replaces the default HTTP client (which has a 30 s timeout
+// and a cloned default transport with MaxIdleConnsPerHost = 16). A nil hc is
+// ignored.
 func WithHTTPClient(hc *http.Client) Option {
-	return func(c *Client) { c.hc = hc }
+	return func(c *Client) {
+		if hc != nil {
+			c.hc = hc
+		}
+	}
 }
 
 // WithBaseURL points the client at a different endpoint, e.g. a test server.
@@ -60,8 +73,16 @@ func WithBaseURL(u string) Option {
 }
 
 // WithRateLimit replaces the default limit of 10 requests/second, burst 10.
+// Non-positive, NaN, infinite, or rate.Inf perSecond values disable rate
+// limiting; otherwise burst values below 1 are clamped to 1.
 func WithRateLimit(perSecond float64, burst int) Option {
-	return func(c *Client) { c.limiter = rate.NewLimiter(rate.Limit(perSecond), burst) }
+	return func(c *Client) {
+		if !(perSecond > 0) || math.IsInf(perSecond, 1) || perSecond >= float64(rate.Inf) {
+			c.limiter = nil
+			return
+		}
+		c.limiter = rate.NewLimiter(rate.Limit(perSecond), max(burst, 1))
+	}
 }
 
 // WithoutRateLimit disables client-side rate limiting. The service blocks
@@ -92,13 +113,26 @@ func WithoutCache() Option {
 	return func(c *Client) { c.cache = nil }
 }
 
+func defaultHTTPClient() *http.Client {
+	var rt http.RoundTripper
+	if dt, ok := http.DefaultTransport.(*http.Transport); ok {
+		tr := dt.Clone()
+		tr.MaxIdleConnsPerHost = defaultMaxIdleConnsPerHost
+		rt = tr
+	}
+	return &http.Client{
+		Timeout:   defaultHTTPTimeout,
+		Transport: rt,
+	}
+}
+
 // New returns a Client for the official VIES service with the default
 // resilience layer: rate limiting (10 req/s, burst 10), 3 attempts on
 // transient failures, and a 1-hour result cache.
 func New(opts ...Option) *Client {
 	c := &Client{
 		baseURL:     DefaultBaseURL,
-		hc:          &http.Client{Timeout: defaultHTTPTimeout},
+		hc:          defaultHTTPClient(),
 		limiter:     rate.NewLimiter(rate.Limit(DefaultRateLimit), DefaultBurst),
 		maxAttempts: DefaultMaxAttempts,
 		backoffBase: defaultBackoffBase,
@@ -129,7 +163,13 @@ func (c *Client) doJSON(ctx context.Context, method, path string, body []byte) (
 		// rather than by error identity: an http.Client-level timeout also
 		// surfaces as context.DeadlineExceeded, and that one is a transport
 		// failure worth retrying.
-		if ctx.Err() != nil || !isTransient(err) {
+		if ctxErr := ctx.Err(); ctxErr != nil {
+			if !errors.Is(err, ctxErr) {
+				return nil, ctxErr
+			}
+			return nil, err
+		}
+		if !isTransient(err) {
 			return nil, err
 		}
 		lastErr = err
@@ -139,20 +179,29 @@ func (c *Client) doJSON(ctx context.Context, method, path string, body []byte) (
 
 // wireEnvelope is the failure shape of CommonResponse as the service sends
 // it on any status (200, 400, 500): {"actionSucceed": false,
-// "errorWrappers": [...]}. It differs from the generated CommonResponse in
-// one load-bearing way: ActionSucceed is a pointer, because successful
-// response bodies carry no actionSucceed field at all and only its explicit
-// false may be read as failure.
+// "errorWrappers": [...]}. ActionSucceed is a pointer because successful
+// response bodies omit actionSucceed, and ErrorWrappers stays raw during
+// envelope detection so a malformed errorWrappers value cannot mask an
+// explicit actionSucceed: false failure.
 type wireEnvelope struct {
-	ActionSucceed *bool         `json:"actionSucceed"`
-	ErrorWrappers ErrorWrappers `json:"errorWrappers"`
+	ActionSucceed *bool           `json:"actionSucceed"`
+	ErrorWrappers json.RawMessage `json:"errorWrappers"`
 }
 
 func (c *Client) doOnce(ctx context.Context, method, path string, body []byte) ([]byte, error) {
 	if c.limiter != nil {
 		if err := c.limiter.Wait(ctx); err != nil {
-			return nil, err
+			if !errors.Is(err, context.Canceled) && !errors.Is(err, context.DeadlineExceeded) {
+				if errors.Is(ctx.Err(), context.Canceled) {
+					err = fmt.Errorf("%w: %w", err, context.Canceled)
+				} else {
+					err = fmt.Errorf("%w: %w", err, context.DeadlineExceeded)
+				}
+			}
+			return nil, &rateLimitError{err: err}
 		}
+	} else if err := ctx.Err(); err != nil {
+		return nil, err
 	}
 	var rd io.Reader
 	if body != nil {
@@ -172,9 +221,16 @@ func (c *Client) doOnce(ctx context.Context, method, path string, body []byte) (
 		return nil, err
 	}
 	defer resp.Body.Close()
-	data, err := io.ReadAll(io.LimitReader(resp.Body, maxResponseBytes))
+	data, err := io.ReadAll(io.LimitReader(resp.Body, maxResponseBytes+1))
 	if err != nil {
-		return nil, err
+		if ctx.Err() != nil {
+			return nil, err
+		}
+		return nil, &bodyReadError{err: err}
+	}
+	if len(data) > maxResponseBytes {
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, maxResponseDrainBytes))
+		return nil, fmt.Errorf("vies: response body exceeds %d bytes", maxResponseBytes)
 	}
 	// The spec declares the CommonResponse failure envelope for 200, 400,
 	// and 500 alike, so envelope detection runs before the status check.
@@ -182,16 +238,77 @@ func (c *Client) doOnce(ctx context.Context, method, path string, body []byte) (
 	if err := json.Unmarshal(data, &env); err == nil &&
 		env.ActionSucceed != nil && !*env.ActionSucceed {
 		se := &ServiceError{Code: "UNKNOWN"}
-		if len(env.ErrorWrappers) > 0 {
-			se.Code = env.ErrorWrappers[0].Error
-			se.Message = env.ErrorWrappers[0].Message
+		var rawWrappers []json.RawMessage
+		if len(env.ErrorWrappers) > 0 && json.Unmarshal(env.ErrorWrappers, &rawWrappers) == nil {
+			var fallbackMsg string
+			for _, raw := range rawWrappers {
+				var ew ErrorWrapper
+				if json.Unmarshal(raw, &ew) != nil {
+					continue
+				}
+				if strings.TrimSpace(ew.Error) != "" {
+					se.Code = ew.Error
+					se.Message = ew.Message
+					break
+				}
+				if fallbackMsg == "" && ew.Message != "" {
+					fallbackMsg = ew.Message
+				}
+			}
+			if se.Code == "UNKNOWN" && se.Message == "" {
+				se.Message = fallbackMsg
+			}
 		}
 		return nil, se
 	}
 	if resp.StatusCode != http.StatusOK {
-		return nil, &HTTPError{StatusCode: resp.StatusCode, Body: string(data)}
+		errBody := data
+		if len(errBody) > maxErrorBodyBytes {
+			errBody = errBody[:maxErrorBodyBytes]
+		}
+		return nil, &HTTPError{StatusCode: resp.StatusCode, Body: string(errBody)}
 	}
 	return data, nil
+}
+
+// unmarshalWire decodes a 200 CheckVATResponse while requiring an explicit
+// non-null "valid" boolean on the wire, preventing empty or non-VIES HTTP 200
+// JSON payloads from synthesizing Valid == false.
+func (r *CheckVATResponse) unmarshalWire(data []byte) error {
+	var wire struct {
+		CheckVATResponse
+		Valid *bool `json:"valid"`
+	}
+	if err := json.Unmarshal(data, &wire); err != nil {
+		return err
+	}
+	if wire.Valid == nil {
+		return errors.New(`missing required field "valid"`)
+	}
+	*r = wire.CheckVATResponse
+	r.Valid = *wire.Valid
+	return nil
+}
+
+// unmarshalWire decodes a 200 StatusInformationResponse while requiring an
+// explicit non-null "vow.available" boolean on the wire, preventing empty or
+// incomplete HTTP 200 JSON payloads from synthesizing Available == false.
+func (r *StatusInformationResponse) unmarshalWire(data []byte) error {
+	var wire struct {
+		StatusInformationResponse
+		VOW *struct {
+			Available *bool `json:"available"`
+		} `json:"vow"`
+	}
+	if err := json.Unmarshal(data, &wire); err != nil {
+		return err
+	}
+	if wire.VOW == nil || wire.VOW.Available == nil {
+		return errors.New(`missing required field "vow.available"`)
+	}
+	*r = wire.StatusInformationResponse
+	r.VOW.Available = *wire.VOW.Available
+	return nil
 }
 
 // backoffDelay computes the delay before retry number attempt (1-based):

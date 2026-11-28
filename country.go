@@ -50,31 +50,42 @@ var countryNames = [...]string{
 	PL: "PL", PT: "PT", RO: "RO", SE: "SE", SI: "SI", SK: "SK", XI: "XI",
 }
 
-// valid reports whether c is one of the enumerated country codes.
-func (c CountryCode) valid() bool {
+// Valid reports whether c is one of the enumerated country codes served by VIES.
+func (c CountryCode) Valid() bool {
 	return c >= AT && c <= XI
 }
 
 // String returns the two-letter uppercase code the VIES service accepts,
 // or a CountryCode(n) placeholder for values outside the enumeration.
 func (c CountryCode) String() string {
-	if c.valid() {
+	if c.Valid() {
 		return countryNames[c]
 	}
 	return fmt.Sprintf("CountryCode(%d)", uint8(c))
 }
 
 // ParseCountryCode converts external input to a CountryCode. Matching is
-// case-insensitive and ignores surrounding whitespace; GR is accepted as an
-// alias for EL. Anything else — including GB, which VIES no longer serves —
-// fails with ErrInvalidInput.
+// case-insensitive over ASCII letters and ignores surrounding whitespace; GR
+// is accepted as an alias for EL. Anything else — including GB, which VIES no
+// longer serves — fails with ErrInvalidInput.
 func ParseCountryCode(s string) (CountryCode, error) {
-	u := strings.ToUpper(strings.TrimSpace(s))
-	if u == "GR" {
-		u = "EL"
+	t := strings.TrimSpace(s)
+	if len(t) != 2 {
+		return 0, fmt.Errorf("vies: country code %q is not served by VIES: %w", s, ErrInvalidInput)
+	}
+	b0, b1 := t[0], t[1]
+	if b0 >= 'a' && b0 <= 'z' {
+		b0 -= 'a' - 'A'
+	}
+	if b1 >= 'a' && b1 <= 'z' {
+		b1 -= 'a' - 'A'
+	}
+	if b0 == 'G' && b1 == 'R' {
+		return EL, nil
 	}
 	for c := AT; c <= XI; c++ {
-		if countryNames[c] == u {
+		name := countryNames[c]
+		if name[0] == b0 && name[1] == b1 {
 			return c, nil
 		}
 	}

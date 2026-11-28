@@ -3,7 +3,8 @@
 
 bindings {
   requirement_id: "REQ-vat-split"
-  content_hash: "4643e6f3224ea7e2e1ca1ee8017ab76a7bd8f862f0a1bdef979c9c0712c62dc6"
+  content_hash: "3a45e7fa076e9ec7446e0f2bb8accd60d76f3ae0f921b8d8731ac5a655f523b1"
+  source_hash: "ab26fbc5aed9ccd2a15d2a4e2aac95fe1734201100c2c9de99a9302cd3ddc0e0"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.ParseVATNumber"
   role: BINDING_ROLE_IMPLEMENTS
@@ -12,7 +13,8 @@ bindings {
 
 bindings {
   requirement_id: "REQ-vat-split"
-  content_hash: "4643e6f3224ea7e2e1ca1ee8017ab76a7bd8f862f0a1bdef979c9c0712c62dc6"
+  content_hash: "3a45e7fa076e9ec7446e0f2bb8accd60d76f3ae0f921b8d8731ac5a655f523b1"
+  source_hash: "ab26fbc5aed9ccd2a15d2a4e2aac95fe1734201100c2c9de99a9302cd3ddc0e0"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestParseVATNumber"
   role: BINDING_ROLE_TESTS

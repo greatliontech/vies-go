@@ -3,6 +3,7 @@ package vies
 import (
 	"context"
 	"errors"
+	"fmt"
 	"io"
 	"net"
 	"net/url"
@@ -36,7 +37,9 @@ func TestHTTPErrorTransient(t *testing.T) {
 		{200, false},
 		{400, false},
 		{404, false},
+		{428, false},
 		{429, true},
+		{430, false},
 		{499, false},
 		{500, true},
 		{503, true},
@@ -57,8 +60,11 @@ func TestIsTransientClassification(t *testing.T) {
 		{"bare context canceled", context.Canceled, false},
 		// context.DeadlineExceeded satisfies net.Error with Timeout()=true.
 		// Classification only runs once doJSON has ruled out the caller's
-		// context, so any deadline error it sees is transport-level.
+		// context, so any bare/transport deadline error it sees is transport-level.
 		{"bare deadline exceeded", context.DeadlineExceeded, true},
+		// A rate-limiter deadline rejection wraps context.DeadlineExceeded
+		// while ctx.Err() is still nil, and must never be retried.
+		{"rate limit deadline rejection", &rateLimitError{err: fmt.Errorf("wait: %w", context.DeadlineExceeded)}, false},
 		// A deadline inside a transport error is the HTTP client's own
 		// timeout — transient. The caller's context dying is excluded by
 		// doJSON's ctx.Err() guard, never by classification.
@@ -67,8 +73,13 @@ func TestIsTransientClassification(t *testing.T) {
 		// A reset mid-body-read surfaces as *net.OpError with
 		// Timeout() == false — still a transport failure.
 		{"reset during body read", &net.OpError{Op: "read", Net: "tcp", Err: errors.New("connection reset by peer")}, true},
+		{"premature EOF during body read", &bodyReadError{err: io.ErrUnexpectedEOF}, true},
+		{"client timeout during body read", &bodyReadError{err: context.DeadlineExceeded}, true},
+		{"canceled context during body read", &bodyReadError{err: context.Canceled}, false},
 		{"transient service error", &ServiceError{Code: "MS_UNAVAILABLE"}, true},
 		{"permanent service error", &ServiceError{Code: "INVALID_INPUT"}, false},
+		{"permanent requester error", &ServiceError{Code: "INVALID_REQUESTER_INFO"}, false},
+		{"permanent gateway error", &ServiceError{Code: "VOW-ERR-1"}, false},
 		{"transient http error", &HTTPError{StatusCode: 502}, true},
 		{"permanent http error", &HTTPError{StatusCode: 400}, false},
 		{"unknown error", errors.New("mystery"), false},

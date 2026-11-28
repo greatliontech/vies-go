@@ -207,6 +207,7 @@ type generator struct {
 	doc      *swaggerDoc
 	spec     string
 	usesTime bool
+	usesJSON bool
 }
 
 func (g *generator) header(buf *bytes.Buffer) {
@@ -344,16 +345,10 @@ func (g *generator) renderTypes() ([]byte, error) {
 func (g *generator) renderAPI() ([]byte, error) {
 	var buf bytes.Buffer
 	g.header(&buf)
-	buf.WriteString(`package vies
+	buf.WriteString("package vies\n\n")
 
-import (
-	"context"
-	"encoding/json"
-	"fmt"
-	"net/http"
-)
-
-`)
+	g.usesJSON = false
+	var body bytes.Buffer
 	for _, path := range g.doc.Paths.keys {
 		item := g.doc.Paths.vals[path]
 		for _, mo := range []struct {
@@ -363,11 +358,17 @@ import (
 			if mo.op == nil {
 				continue
 			}
-			if err := g.renderOperation(&buf, mo.method, path, mo.op); err != nil {
+			if err := g.renderOperation(&body, mo.method, path, mo.op); err != nil {
 				return nil, err
 			}
 		}
 	}
+	buf.WriteString("import (\n\t\"context\"\n")
+	if g.usesJSON {
+		buf.WriteString("\t\"encoding/json\"\n")
+	}
+	buf.WriteString("\t\"fmt\"\n\t\"net/http\"\n)\n\n")
+	buf.Write(body.Bytes())
 	return buf.Bytes(), nil
 }
 
@@ -410,6 +411,7 @@ func (g *generator) renderOperation(buf *bytes.Buffer, method, path string, op *
 	fmt.Fprintf(buf, "//\n// %s %s\n", method, path)
 	buf.WriteString("//\n// The call always reaches the service (through the client's rate\n// limiter and retry policy); it is never served from the cache.\n")
 	if bodyType != "" {
+		g.usesJSON = true
 		fmt.Fprintf(buf, "func (c *Client) %s(ctx context.Context, req %s) (*%s, error) {\n", name, bodyType, respType)
 		buf.WriteString(`	body, err := json.Marshal(req)
 	if err != nil {
@@ -425,7 +427,7 @@ func (g *generator) renderOperation(buf *bytes.Buffer, method, path string, op *
 		return nil, err
 	}
 	out := new(%s)
-	if err := json.Unmarshal(data, out); err != nil {
+	if err := out.unmarshalWire(data); err != nil {
 		return nil, fmt.Errorf("vies: decoding %s response: %%w", err)
 	}
 	return out, nil

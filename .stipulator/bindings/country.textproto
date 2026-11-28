@@ -3,7 +3,8 @@
 
 bindings {
   requirement_id: "REQ-country-enum"
-  content_hash: "cc33bdd5ea053110debdc54e90c04e0855ef4eaa6cd8c8552431c0d1e35b685f"
+  content_hash: "90fc470125610793259d6874d4bd4879efa052989eddadd4786ad63d29009ff7"
+  source_hash: "d283aad23dc43e5b478452e3834b2a91c53242a39a55ab54b4307435d4984ba4"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.CountryCode.String"
   role: BINDING_ROLE_IMPLEMENTS
@@ -12,7 +13,8 @@ bindings {
 
 bindings {
   requirement_id: "REQ-country-enum"
-  content_hash: "cc33bdd5ea053110debdc54e90c04e0855ef4eaa6cd8c8552431c0d1e35b685f"
+  content_hash: "90fc470125610793259d6874d4bd4879efa052989eddadd4786ad63d29009ff7"
+  source_hash: "d283aad23dc43e5b478452e3834b2a91c53242a39a55ab54b4307435d4984ba4"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestCountryCodeString"
   role: BINDING_ROLE_TESTS
@@ -21,7 +23,8 @@ bindings {
 
 bindings {
   requirement_id: "REQ-country-enum"
-  content_hash: "cc33bdd5ea053110debdc54e90c04e0855ef4eaa6cd8c8552431c0d1e35b685f"
+  content_hash: "90fc470125610793259d6874d4bd4879efa052989eddadd4786ad63d29009ff7"
+  source_hash: "d283aad23dc43e5b478452e3834b2a91c53242a39a55ab54b4307435d4984ba4"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestParseCountryCode"
   role: BINDING_ROLE_TESTS
@@ -31,6 +34,7 @@ bindings {
 bindings {
   requirement_id: "REQ-country-parse"
   content_hash: "652fe5c2708487adef23b5c872c2f76465e9401d4778ed619fee90c24d1e80ef"
+  source_hash: "7fe7593e3281acf70d8b2f6369a999da58874ce304b1fa5e8e46f12a53b242d4"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.ParseCountryCode"
   role: BINDING_ROLE_IMPLEMENTS
@@ -40,8 +44,19 @@ bindings {
 bindings {
   requirement_id: "REQ-country-parse"
   content_hash: "652fe5c2708487adef23b5c872c2f76465e9401d4778ed619fee90c24d1e80ef"
+  source_hash: "7fe7593e3281acf70d8b2f6369a999da58874ce304b1fa5e8e46f12a53b242d4"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestParseCountryCode"
   role: BINDING_ROLE_TESTS
   shape_hash: "caec82a45d7b58b86d5c8e9e01a5178b52fdff9500354543ffbccc9cfbee8101"
+}
+
+bindings {
+  requirement_id: "REQ-country-enum"
+  content_hash: "90fc470125610793259d6874d4bd4879efa052989eddadd4786ad63d29009ff7"
+  source_hash: "d283aad23dc43e5b478452e3834b2a91c53242a39a55ab54b4307435d4984ba4"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.CountryCode.Valid"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "bed2b3d15e0cd29f7cd9e9c1b765cf8d3828549b6a3c561f6a6e7d07ace8549a"
 }

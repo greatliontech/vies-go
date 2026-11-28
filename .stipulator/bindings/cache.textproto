@@ -4,6 +4,7 @@
 bindings {
   requirement_id: "REQ-cache"
   content_hash: "c83dfd4c864cf57f8433d06b1e55d72035efb4856b07a5dc9a972cd31967a542"
+  source_hash: "7eda52162c5da876b4fac1a5ea6e22bfc863a2488ed602c71474ac18cf23e01a"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.Client.CheckVAT"
   role: BINDING_ROLE_IMPLEMENTS
@@ -13,6 +14,7 @@ bindings {
 bindings {
   requirement_id: "REQ-cache"
   content_hash: "c83dfd4c864cf57f8433d06b1e55d72035efb4856b07a5dc9a972cd31967a542"
+  source_hash: "7eda52162c5da876b4fac1a5ea6e22bfc863a2488ed602c71474ac18cf23e01a"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestCacheServesSecondCall"
   role: BINDING_ROLE_TESTS
@@ -22,15 +24,17 @@ bindings {
 bindings {
   requirement_id: "REQ-cache-expiry"
   content_hash: "9f9aae32231101dddffafbfdfb6d073785e80ce0045c4580f5c0a098f3895798"
+  source_hash: "ff0d400674df67acecd609183d1094621cd86784c23731833421ea1d64ffe0ab"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.ttlCache.get"
   role: BINDING_ROLE_IMPLEMENTS
-  shape_hash: "9945616dda33ab6f350327cef6a6259e3ef09f63b137cd069466192e7c51b256"
+  shape_hash: "738f4c47b560f15b7b018d8191b57fcb7849e4bdbbaddb1350a4796df338116d"
 }
 
 bindings {
   requirement_id: "REQ-cache-expiry"
   content_hash: "9f9aae32231101dddffafbfdfb6d073785e80ce0045c4580f5c0a098f3895798"
+  source_hash: "ff0d400674df67acecd609183d1094621cd86784c23731833421ea1d64ffe0ab"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestCacheExpiry"
   role: BINDING_ROLE_TESTS
@@ -40,6 +44,7 @@ bindings {
 bindings {
   requirement_id: "REQ-cache-no-failures"
   content_hash: "eaa9e0cedc4da0e25a639a9f1ed8430766e9c097a30d0e4ca587735f1d180f61"
+  source_hash: "7ae63429d78d6a1e63c8a0c3126adf81a226c4d5d9d98e704fd2fdfd2f6b3235"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.Client.CheckVAT"
   role: BINDING_ROLE_IMPLEMENTS
@@ -49,6 +54,7 @@ bindings {
 bindings {
   requirement_id: "REQ-cache-no-failures"
   content_hash: "eaa9e0cedc4da0e25a639a9f1ed8430766e9c097a30d0e4ca587735f1d180f61"
+  source_hash: "7ae63429d78d6a1e63c8a0c3126adf81a226c4d5d9d98e704fd2fdfd2f6b3235"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestCacheNeverStoresErrors"
   role: BINDING_ROLE_TESTS
@@ -57,7 +63,8 @@ bindings {
 
 bindings {
   requirement_id: "REQ-cache-raw-bypass"
-  content_hash: "5d10f08a44ac1d1ab5841ae0dae8b017d6944d895086e592cf7d4851d776dcd9"
+  content_hash: "91117b2c39e8bdcde5dadb3059035b59883e197a09bc26db407a7bd1ce71d22c"
+  source_hash: "308eb823e50713e5918f71797f67b00b13867726ea6d16abdfde7aba2a5c6cdb"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.Client.CheckVAT"
   role: BINDING_ROLE_IMPLEMENTS
@@ -66,9 +73,30 @@ bindings {
 
 bindings {
   requirement_id: "REQ-cache-raw-bypass"
-  content_hash: "5d10f08a44ac1d1ab5841ae0dae8b017d6944d895086e592cf7d4851d776dcd9"
+  content_hash: "91117b2c39e8bdcde5dadb3059035b59883e197a09bc26db407a7bd1ce71d22c"
+  source_hash: "308eb823e50713e5918f71797f67b00b13867726ea6d16abdfde7aba2a5c6cdb"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestConsultationBypassesCache"
   role: BINDING_ROLE_TESTS
   shape_hash: "d01532a63cac1d9fa5753f1ee0f41815087b2e9f3de511df94b4713a1bcdfae5"
+}
+
+bindings {
+  requirement_id: "REQ-cache-raw-bypass"
+  content_hash: "91117b2c39e8bdcde5dadb3059035b59883e197a09bc26db407a7bd1ce71d22c"
+  source_hash: "308eb823e50713e5918f71797f67b00b13867726ea6d16abdfde7aba2a5c6cdb"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.CheckVATConsultation"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "c938adf0a823ded3e3b25fbc177b11f5fd7798534c3636d996f6e0d9dff217a6"
+}
+
+bindings {
+  requirement_id: "REQ-cache"
+  content_hash: "c83dfd4c864cf57f8433d06b1e55d72035efb4856b07a5dc9a972cd31967a542"
+  source_hash: "7eda52162c5da876b4fac1a5ea6e22bfc863a2488ed602c71474ac18cf23e01a"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestCheckInvalidVerdictCached"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "359d07d0fe4312c59abf0cc766727d5a805c852c29658ff533628e3f71eac710"
 }

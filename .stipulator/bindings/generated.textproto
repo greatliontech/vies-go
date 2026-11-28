@@ -4,6 +4,7 @@
 bindings {
   requirement_id: "REQ-generated-wire"
   content_hash: "d27785fb08ac924541116bb6c3ea834c487b10ecfaa2e3236f0442fc09580ed1"
+  source_hash: "83f2d3a4c76254194fdbbaa94eb0ea16ee73a2e9a8d1852669036dd2ba621a31"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go/cmd/viesgen.generate"
   role: BINDING_ROLE_IMPLEMENTS
@@ -13,6 +14,7 @@ bindings {
 bindings {
   requirement_id: "REQ-generated-wire"
   content_hash: "d27785fb08ac924541116bb6c3ea834c487b10ecfaa2e3236f0442fc09580ed1"
+  source_hash: "83f2d3a4c76254194fdbbaa94eb0ea16ee73a2e9a8d1852669036dd2ba621a31"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go/cmd/viesgen.TestGeneratedFilesAreCurrent"
   role: BINDING_ROLE_TESTS

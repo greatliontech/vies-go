@@ -1,21 +1,28 @@
 package vies
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"net"
-	"strings"
 )
 
-// Sentinel errors for matching service failures with errors.Is. The
-// underlying error is always a *ServiceError (for failures reported by the
-// service) or an *HTTPError (for non-200 responses); the sentinels classify
-// the service's error codes.
+// Sentinel errors for matching failures with errors.Is. Service-reported
+// failures wrap a *ServiceError (or *HTTPError for non-200 responses without
+// the failure envelope); ErrInvalidInput and ErrInvalidRequester are also
+// returned directly by local input validation without an underlying
+// *ServiceError or *HTTPError.
 var (
-	// ErrInvalidInput reports input the service (or the client's local
-	// validation) rejected: unknown country code, malformed VAT number, or
-	// invalid requester details.
+	// ErrInvalidInput reports target VAT input rejected by the service
+	// (INVALID_INPUT) or by local validation: unserved country code or empty
+	// or malformed VAT number.
 	ErrInvalidInput = errors.New("vies: invalid input")
+	// ErrInvalidRequester reports requester identification rejected by the
+	// service (INVALID_REQUESTER_INFO) or by local consultation validation
+	// (for example, a domestic VAT number not enrolled for intra-EU VIES
+	// consultations). The target VAT number itself may still be valid via a
+	// plain CheckVAT call.
+	ErrInvalidRequester = errors.New("vies: invalid requester")
 	// ErrMSUnavailable reports that the queried member state's database is
 	// temporarily unavailable.
 	ErrMSUnavailable = errors.New("vies: member state service unavailable")
@@ -59,12 +66,15 @@ func (e *ServiceError) Transient() bool {
 	return false
 }
 
-// Is maps service error codes to the package's sentinel errors.
+// Is maps service error codes to the package's sentinel errors. Internal
+// gateway faults such as VOW-ERR-* remain inspectable via *ServiceError
+// without matching target or requester input sentinels.
 func (e *ServiceError) Is(target error) bool {
 	switch target {
 	case ErrInvalidInput:
-		return e.Code == "INVALID_INPUT" || e.Code == "INVALID_REQUESTER_INFO" ||
-			strings.HasPrefix(e.Code, "VOW-ERR-")
+		return e.Code == "INVALID_INPUT"
+	case ErrInvalidRequester:
+		return e.Code == "INVALID_REQUESTER_INFO"
 	case ErrMSUnavailable:
 		return e.Code == "MS_UNAVAILABLE"
 	case ErrServiceUnavailable:
@@ -97,12 +107,45 @@ func (e *HTTPError) Transient() bool {
 	return e.StatusCode == 429 || e.StatusCode >= 500
 }
 
+// rateLimitError wraps a client-side rate-limiter admission failure. It
+// distinguishes caller-deadline admission rejection (which wraps
+// context.DeadlineExceeded while ctx.Err() may still be nil) from an
+// http.Client transport timeout so the retry loop never sleeps on a doomed
+// caller deadline.
+type rateLimitError struct {
+	err error
+}
+
+func (e *rateLimitError) Error() string {
+	return "vies: rate limit: " + e.err.Error()
+}
+
+func (e *rateLimitError) Unwrap() error {
+	return e.err
+}
+
+// bodyReadError wraps an error encountered while reading an HTTP response
+// body, including mid-stream drops such as io.ErrUnexpectedEOF or HTTP/2
+// stream resets that do not implement net.Error.
+type bodyReadError struct {
+	err error
+}
+
+func (e *bodyReadError) Error() string {
+	return "vies: reading response body: " + e.err.Error()
+}
+
+func (e *bodyReadError) Unwrap() error {
+	return e.err
+}
+
 // isTransient classifies any error from a request attempt for the retry
-// loop. It deliberately does not special-case context errors: an
-// http.Client-level timeout surfaces wrapped as context.DeadlineExceeded
+// loop. It deliberately does not special-case bare context.DeadlineExceeded:
+// an http.Client-level timeout surfaces wrapped as context.DeadlineExceeded
 // inside a *url.Error yet is a transport failure worth retrying, while the
-// caller's own context dying is caught by doJSON's ctx.Err() guard before
-// classification is consulted.
+// caller's own context dying is caught by doJSON's ctx.Err() guard (and
+// pre-expiry limiter rejections by *rateLimitError) before net.Error is
+// consulted.
 func isTransient(err error) bool {
 	if se, ok := errors.AsType[*ServiceError](err); ok {
 		return se.Transient()
@@ -110,12 +153,15 @@ func isTransient(err error) bool {
 	if he, ok := errors.AsType[*HTTPError](err); ok {
 		return he.Transient()
 	}
+	if _, ok := errors.AsType[*rateLimitError](err); ok {
+		return false
+	}
+	if bre, ok := errors.AsType[*bodyReadError](err); ok {
+		return !errors.Is(bre.err, context.Canceled)
+	}
 	if _, ok := errors.AsType[net.Error](err); ok {
-		// Network-level failure: connection refused/reset, DNS, TLS, the
-		// HTTP client's own timeout, or a failure during the body read.
-		// *url.Error and net/http's body-read error types all satisfy
-		// net.Error, and everything satisfying it here is transport-level:
-		// the service's own failures were handled by the arms above.
+		// Network-level failure: connection refused/reset, DNS, TLS, or the
+		// HTTP client's own timeout during request dispatch.
 		return true
 	}
 	return false

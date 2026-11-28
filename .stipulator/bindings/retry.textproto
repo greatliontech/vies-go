@@ -4,6 +4,7 @@
 bindings {
   requirement_id: "REQ-retry"
   content_hash: "c61e9008bdffb49d2655a8dcf8ebe70d9a700d306effde406c222fafccff37e5"
+  source_hash: "cf388e7d6c68893b0f4590d7f6b034840b51279b443c807c9d819826447893f7"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.Client.doJSON"
   role: BINDING_ROLE_IMPLEMENTS
@@ -13,6 +14,7 @@ bindings {
 bindings {
   requirement_id: "REQ-retry"
   content_hash: "c61e9008bdffb49d2655a8dcf8ebe70d9a700d306effde406c222fafccff37e5"
+  source_hash: "cf388e7d6c68893b0f4590d7f6b034840b51279b443c807c9d819826447893f7"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestTransientErrorRetriedThenSucceeds"
   role: BINDING_ROLE_TESTS
@@ -22,6 +24,7 @@ bindings {
 bindings {
   requirement_id: "REQ-retry"
   content_hash: "c61e9008bdffb49d2655a8dcf8ebe70d9a700d306effde406c222fafccff37e5"
+  source_hash: "cf388e7d6c68893b0f4590d7f6b034840b51279b443c807c9d819826447893f7"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestPermanentErrorNotRetried"
   role: BINDING_ROLE_TESTS
@@ -31,6 +34,7 @@ bindings {
 bindings {
   requirement_id: "REQ-retry"
   content_hash: "c61e9008bdffb49d2655a8dcf8ebe70d9a700d306effde406c222fafccff37e5"
+  source_hash: "cf388e7d6c68893b0f4590d7f6b034840b51279b443c807c9d819826447893f7"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestRetriesExhausted"
   role: BINDING_ROLE_TESTS
@@ -40,6 +44,7 @@ bindings {
 bindings {
   requirement_id: "REQ-retry"
   content_hash: "c61e9008bdffb49d2655a8dcf8ebe70d9a700d306effde406c222fafccff37e5"
+  source_hash: "cf388e7d6c68893b0f4590d7f6b034840b51279b443c807c9d819826447893f7"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestUnknownServiceCodeIsPermanent"
   role: BINDING_ROLE_TESTS
@@ -49,6 +54,7 @@ bindings {
 bindings {
   requirement_id: "REQ-retry-context"
   content_hash: "8b10e3b26ded8a407d91238217f57fec827b38f1d6e79b6360ee1a3326b0a06e"
+  source_hash: "d410324c052f6240b8aa1a36c2462d8d215d9993e0241c9f0174002eb05f5b00"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.Client.backoff"
   role: BINDING_ROLE_IMPLEMENTS
@@ -58,8 +64,69 @@ bindings {
 bindings {
   requirement_id: "REQ-retry-context"
   content_hash: "8b10e3b26ded8a407d91238217f57fec827b38f1d6e79b6360ee1a3326b0a06e"
+  source_hash: "d410324c052f6240b8aa1a36c2462d8d215d9993e0241c9f0174002eb05f5b00"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestContextCancellationAbortsRetries"
   role: BINDING_ROLE_TESTS
   shape_hash: "3f84d78fd55ce7c22660e5de73e1b6352a4a9827c15357a0a880cb623e472acb"
+}
+
+bindings {
+  requirement_id: "REQ-retry"
+  content_hash: "c61e9008bdffb49d2655a8dcf8ebe70d9a700d306effde406c222fafccff37e5"
+  source_hash: "cf388e7d6c68893b0f4590d7f6b034840b51279b443c807c9d819826447893f7"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestBodyPrematureAbortRetried"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "fb0c2305d593ec59225bd0d08dbe7a5a3d8cb93cf1248a9325481ced7cef15b5"
+}
+
+bindings {
+  requirement_id: "REQ-retry-context"
+  content_hash: "8b10e3b26ded8a407d91238217f57fec827b38f1d6e79b6360ee1a3326b0a06e"
+  source_hash: "d410324c052f6240b8aa1a36c2462d8d215d9993e0241c9f0174002eb05f5b00"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.CheckVAT"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "302ab6e23fecc90e10dae1ed38021547a31860a72e0e93ffc7fa6df5e20d1ac7"
+}
+
+bindings {
+  requirement_id: "REQ-retry-context"
+  content_hash: "8b10e3b26ded8a407d91238217f57fec827b38f1d6e79b6360ee1a3326b0a06e"
+  source_hash: "d410324c052f6240b8aa1a36c2462d8d215d9993e0241c9f0174002eb05f5b00"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestCanceledContextNeverServesCacheHit"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "dd1470ba31670be47ad4cdfc229f06b0c91f8ec29a33e400c61ac21b201d2b5e"
+}
+
+bindings {
+  requirement_id: "REQ-retry-context"
+  content_hash: "8b10e3b26ded8a407d91238217f57fec827b38f1d6e79b6360ee1a3326b0a06e"
+  source_hash: "d410324c052f6240b8aa1a36c2462d8d215d9993e0241c9f0174002eb05f5b00"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.CheckVATConsultation"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "c938adf0a823ded3e3b25fbc177b11f5fd7798534c3636d996f6e0d9dff217a6"
+}
+
+bindings {
+  requirement_id: "REQ-retry-context"
+  content_hash: "8b10e3b26ded8a407d91238217f57fec827b38f1d6e79b6360ee1a3326b0a06e"
+  source_hash: "d410324c052f6240b8aa1a36c2462d8d215d9993e0241c9f0174002eb05f5b00"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.doJSON"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "8df53df661e028d7ee2c51d898f522a7db45437d1f8f75fa169c57ffe178ad78"
+}
+
+bindings {
+  requirement_id: "REQ-retry-context"
+  content_hash: "8b10e3b26ded8a407d91238217f57fec827b38f1d6e79b6360ee1a3326b0a06e"
+  source_hash: "d410324c052f6240b8aa1a36c2462d8d215d9993e0241c9f0174002eb05f5b00"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.doOnce"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "be5419884fd3128a2af821d97ea9bb8c483bc4d7e0e65aea18b0c907669bc735"
 }

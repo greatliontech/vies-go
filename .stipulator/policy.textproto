@@ -8,8 +8,7 @@ invocations {
   }
   go {
     packages: "./..."
-    race: false
-    plain_witness: true
+    race: true
     args: "-test.timeout=30m"
   }
 }
@@ -21,8 +20,7 @@ invocations {
   go {
     module_root: "cmd/viesgen"
     packages: "./..."
-    race: false
-    plain_witness: true
+    race: true
     args: "-test.timeout=10m"
   }
 }

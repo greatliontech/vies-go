@@ -5,6 +5,11 @@ import (
 	"time"
 )
 
+type cacheKey struct {
+	country CountryCode
+	num     string
+}
+
 // ttlCache is a bounded in-memory cache for CheckVATResponses. Entries expire
 // after a fixed TTL; when full, expired entries are evicted first and an
 // arbitrary entry is dropped if none have expired (cache misses are cheap —
@@ -15,7 +20,7 @@ type ttlCache struct {
 	now func() time.Time
 
 	mu      sync.Mutex
-	entries map[string]cacheEntry
+	entries map[cacheKey]cacheEntry
 }
 
 type cacheEntry struct {
@@ -31,11 +36,11 @@ func newTTLCache(ttl time.Duration, maxEntries int, now func() time.Time) *ttlCa
 		ttl:     ttl,
 		max:     maxEntries,
 		now:     now,
-		entries: make(map[string]cacheEntry),
+		entries: make(map[cacheKey]cacheEntry),
 	}
 }
 
-func (c *ttlCache) get(key string) (CheckVATResponse, bool) {
+func (c *ttlCache) get(key cacheKey) (CheckVATResponse, bool) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	e, ok := c.entries[key]
@@ -49,7 +54,7 @@ func (c *ttlCache) get(key string) (CheckVATResponse, bool) {
 	return e.res, true
 }
 
-func (c *ttlCache) set(key string, res CheckVATResponse) {
+func (c *ttlCache) set(key cacheKey, res CheckVATResponse) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if _, exists := c.entries[key]; !exists && len(c.entries) >= c.max {

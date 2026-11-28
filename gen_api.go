@@ -25,7 +25,7 @@ func (c *Client) CheckVATNumber(ctx context.Context, req CheckVATRequest) (*Chec
 		return nil, err
 	}
 	out := new(CheckVATResponse)
-	if err := json.Unmarshal(data, out); err != nil {
+	if err := out.unmarshalWire(data); err != nil {
 		return nil, fmt.Errorf("vies: decoding CheckVATNumber response: %w", err)
 	}
 	return out, nil
@@ -47,7 +47,7 @@ func (c *Client) CheckVATTestService(ctx context.Context, req CheckVATRequest) (
 		return nil, err
 	}
 	out := new(CheckVATResponse)
-	if err := json.Unmarshal(data, out); err != nil {
+	if err := out.unmarshalWire(data); err != nil {
 		return nil, fmt.Errorf("vies: decoding CheckVATTestService response: %w", err)
 	}
 	return out, nil
@@ -65,7 +65,7 @@ func (c *Client) CheckStatus(ctx context.Context) (*StatusInformationResponse, e
 		return nil, err
 	}
 	out := new(StatusInformationResponse)
-	if err := json.Unmarshal(data, out); err != nil {
+	if err := out.unmarshalWire(data); err != nil {
 		return nil, fmt.Errorf("vies: decoding CheckStatus response: %w", err)
 	}
 	return out, nil

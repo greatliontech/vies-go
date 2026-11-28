@@ -3,16 +3,8 @@
 
 bindings {
   requirement_id: "REQ-input-normalization"
-  content_hash: "98c1699459fa615874d783f5b3d22df3acbcf7ee5bb9ef03106714bd17b1ce9d"
-  backend: "go"
-  symbol: "github.com/greatliontech/vies-go.normalizeVATNumber"
-  role: BINDING_ROLE_IMPLEMENTS
-  shape_hash: "d6ad77476bf99db6d6e0cd320cd9d48ce1ec0888ceeae2fbec940065f4d7bd8b"
-}
-
-bindings {
-  requirement_id: "REQ-input-normalization"
-  content_hash: "98c1699459fa615874d783f5b3d22df3acbcf7ee5bb9ef03106714bd17b1ce9d"
+  content_hash: "7a4be2a6396fffb7a96c55b91d1ce305e39521520f0de17e704c229ae2a39798"
+  source_hash: "48b7bed277ff48d79ffda0c0e2ff941fe2438e68fb20ce48b33df6a3256a9b53"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.Client.CheckVAT"
   role: BINDING_ROLE_IMPLEMENTS
@@ -21,7 +13,8 @@ bindings {
 
 bindings {
   requirement_id: "REQ-input-normalization"
-  content_hash: "98c1699459fa615874d783f5b3d22df3acbcf7ee5bb9ef03106714bd17b1ce9d"
+  content_hash: "7a4be2a6396fffb7a96c55b91d1ce305e39521520f0de17e704c229ae2a39798"
+  source_hash: "48b7bed277ff48d79ffda0c0e2ff941fe2438e68fb20ce48b33df6a3256a9b53"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestVATNumberNormalization"
   role: BINDING_ROLE_TESTS
@@ -30,9 +23,30 @@ bindings {
 
 bindings {
   requirement_id: "REQ-input-normalization"
-  content_hash: "98c1699459fa615874d783f5b3d22df3acbcf7ee5bb9ef03106714bd17b1ce9d"
+  content_hash: "7a4be2a6396fffb7a96c55b91d1ce305e39521520f0de17e704c229ae2a39798"
+  source_hash: "48b7bed277ff48d79ffda0c0e2ff941fe2438e68fb20ce48b33df6a3256a9b53"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestInvalidInputFailsLocally"
   role: BINDING_ROLE_TESTS
   shape_hash: "52d42d6e573603991c5a02953480ce3dcc71c6ee3371688eecb17a37840ea455"
+}
+
+bindings {
+  requirement_id: "REQ-input-normalization"
+  content_hash: "7a4be2a6396fffb7a96c55b91d1ce305e39521520f0de17e704c229ae2a39798"
+  source_hash: "48b7bed277ff48d79ffda0c0e2ff941fe2438e68fb20ce48b33df6a3256a9b53"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.NormalizeVATNumber"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "58cbca7561d335df5ecff3b2d66ac36ff182204f366ab1eedaa701019b899875"
+}
+
+bindings {
+  requirement_id: "REQ-input-normalization"
+  content_hash: "7a4be2a6396fffb7a96c55b91d1ce305e39521520f0de17e704c229ae2a39798"
+  source_hash: "48b7bed277ff48d79ffda0c0e2ff941fe2438e68fb20ce48b33df6a3256a9b53"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestNormalizeVATNumber"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "eebdb53325a7674aad08c5a9c6f24dc4cb617b0de30af0b309aff4ac957a17ff"
 }

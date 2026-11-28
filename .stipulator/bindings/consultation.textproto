@@ -1,0 +1,42 @@
+# proto-file: proto/stipulator/v1/records.proto
+# proto-message: stipulator.v1.BindingSet
+
+bindings {
+  requirement_id: "REQ-consultation"
+  content_hash: "3090b8f888581c5dd37c63a7231591eaf4aa97947599576061176e34cbe9aaf6"
+  source_hash: "fbb299056ffc37c1a07db5380711f6927b21a456e1bbb2f94bb24feec83d5d6a"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.Client.CheckVATConsultation"
+  role: BINDING_ROLE_IMPLEMENTS
+  shape_hash: "c938adf0a823ded3e3b25fbc177b11f5fd7798534c3636d996f6e0d9dff217a6"
+}
+
+bindings {
+  requirement_id: "REQ-consultation"
+  content_hash: "3090b8f888581c5dd37c63a7231591eaf4aa97947599576061176e34cbe9aaf6"
+  source_hash: "fbb299056ffc37c1a07db5380711f6927b21a456e1bbb2f94bb24feec83d5d6a"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestCheckVATConsultation"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "86bad201ed2533ce520e68671044d13a1534f37c7d4271e821dc08cc199069a3"
+}
+
+bindings {
+  requirement_id: "REQ-consultation"
+  content_hash: "3090b8f888581c5dd37c63a7231591eaf4aa97947599576061176e34cbe9aaf6"
+  source_hash: "fbb299056ffc37c1a07db5380711f6927b21a456e1bbb2f94bb24feec83d5d6a"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestCheckVATConsultationInvalidInputFailsLocally"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "40a741678de3fa14c506b2511f7f484b130df5caf182c9cd5add54ff0e7d24ba"
+}
+
+bindings {
+  requirement_id: "REQ-consultation"
+  content_hash: "3090b8f888581c5dd37c63a7231591eaf4aa97947599576061176e34cbe9aaf6"
+  source_hash: "fbb299056ffc37c1a07db5380711f6927b21a456e1bbb2f94bb24feec83d5d6a"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestCheckVATConsultationInvalidRequesterServiceError"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "654157debea38626beff1a243984a0a6defc94e966929af49ab21ef8743ee651"
+}
