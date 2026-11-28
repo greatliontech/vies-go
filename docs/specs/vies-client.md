@@ -32,21 +32,22 @@ library does not recognize is permanent.
 the committed files byte for byte.
 
 **REQ-error-envelope** (wire): A response body whose `actionSucceed` field
-is present and false MUST surface as a `*ServiceError` carrying the first
-error wrapper's code and message verbatim, regardless of HTTP status — the
-spec declares the failure envelope for 200, 400, and 500 alike. A body
-without an explicit `actionSucceed: false` is never treated as the
-envelope.
+is present and false MUST surface as a `*ServiceError` regardless of HTTP
+status — the spec declares the failure envelope for 200, 400, and 500
+alike — selecting the first error wrapper carrying a non-whitespace string
+`error` code verbatim (along with its string `message` when well-typed), or
+falling back to the synthetic code `UNKNOWN` with the first non-empty
+string `message` across the wrappers when none carries a non-whitespace
+string code. A body without an explicit `actionSucceed: false` is never
+treated as the envelope.
 
 **REQ-http-error** (wire): A non-200 response without the failure envelope
 MUST surface as an `*HTTPError` carrying the status code.
 
-Three defensive bounds sit outside the requirements above: an envelope with
-`actionSucceed: false` but no non-empty error wrapper code (absent,
-malformed, or empty `error`) surfaces as a `*ServiceError` with the
-synthetic code `UNKNOWN`; response bodies exceeding 1 MiB — far above any
-observed VIES response — fail closed without decoding truncated bytes; and
-`*HTTPError.Body` retains at most 4 KiB of a non-200 body.
+Two defensive size bounds sit outside the requirements above: response
+bodies exceeding 1 MiB — far above any observed VIES response — fail closed
+without decoding truncated bytes, and `*HTTPError.Body` retains at most
+4 KiB of a non-200 body.
 
 ## Behavior
 

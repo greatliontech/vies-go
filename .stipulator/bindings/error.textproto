@@ -3,8 +3,8 @@
 
 bindings {
   requirement_id: "REQ-error-envelope"
-  content_hash: "daa0c7e89842f9ee37ff399b382b302abe1c0fc515be5dfb1b060fda31291c02"
-  source_hash: "9f9a5dd47d1018b1664a61e87b406810d6ffe463f4f0d05a1898de3190cbfd1d"
+  content_hash: "ae6d9622fdf9c71d09a4f392f5e85fb487216344a4da446e2082f5ff83ec9bdb"
+  source_hash: "e302a4bfa4406b3757c943306394297744b52bada6bc7184836a59edbb575ff0"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.Client.doOnce"
   role: BINDING_ROLE_IMPLEMENTS
@@ -13,8 +13,8 @@ bindings {
 
 bindings {
   requirement_id: "REQ-error-envelope"
-  content_hash: "daa0c7e89842f9ee37ff399b382b302abe1c0fc515be5dfb1b060fda31291c02"
-  source_hash: "9f9a5dd47d1018b1664a61e87b406810d6ffe463f4f0d05a1898de3190cbfd1d"
+  content_hash: "ae6d9622fdf9c71d09a4f392f5e85fb487216344a4da446e2082f5ff83ec9bdb"
+  source_hash: "e302a4bfa4406b3757c943306394297744b52bada6bc7184836a59edbb575ff0"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestEnvelopeOnNon200Status"
   role: BINDING_ROLE_TESTS
@@ -23,8 +23,8 @@ bindings {
 
 bindings {
   requirement_id: "REQ-error-envelope"
-  content_hash: "daa0c7e89842f9ee37ff399b382b302abe1c0fc515be5dfb1b060fda31291c02"
-  source_hash: "9f9a5dd47d1018b1664a61e87b406810d6ffe463f4f0d05a1898de3190cbfd1d"
+  content_hash: "ae6d9622fdf9c71d09a4f392f5e85fb487216344a4da446e2082f5ff83ec9bdb"
+  source_hash: "e302a4bfa4406b3757c943306394297744b52bada6bc7184836a59edbb575ff0"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestCheckServiceFailureIsErrorNotInvalid"
   role: BINDING_ROLE_TESTS
@@ -53,10 +53,30 @@ bindings {
 
 bindings {
   requirement_id: "REQ-error-envelope"
-  content_hash: "daa0c7e89842f9ee37ff399b382b302abe1c0fc515be5dfb1b060fda31291c02"
-  source_hash: "9f9a5dd47d1018b1664a61e87b406810d6ffe463f4f0d05a1898de3190cbfd1d"
+  content_hash: "ae6d9622fdf9c71d09a4f392f5e85fb487216344a4da446e2082f5ff83ec9bdb"
+  source_hash: "e302a4bfa4406b3757c943306394297744b52bada6bc7184836a59edbb575ff0"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestEnvelopeEmptyErrorWrappersUsesUnknownCode"
   role: BINDING_ROLE_TESTS
   shape_hash: "29831ffe2b911f793b9882b6dc6983af5742c3964175c2316a748c2bb1d36d43"
+}
+
+bindings {
+  requirement_id: "REQ-error-envelope"
+  content_hash: "ae6d9622fdf9c71d09a4f392f5e85fb487216344a4da446e2082f5ff83ec9bdb"
+  source_hash: "e302a4bfa4406b3757c943306394297744b52bada6bc7184836a59edbb575ff0"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyWireEnvelopeAndErrorClassification"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "2b5496a7068c59c419b238f9d2bc768d6e64c4f446811118515c81f5dc797098"
+}
+
+bindings {
+  requirement_id: "REQ-error-classes"
+  content_hash: "5f12f8078856cdbaba13dc85c2e99581525da8c308ac7fa9c1c04ffc7825e318"
+  source_hash: "363c0526c5e1433ff9e207324018e7edff044666c03c44046416141708824b93"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyWireEnvelopeAndErrorClassification"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "2b5496a7068c59c419b238f9d2bc768d6e64c4f446811118515c81f5dc797098"
 }

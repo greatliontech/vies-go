@@ -147,9 +147,9 @@ Both expose `Transient() bool`, the same classification the retry layer uses.
 ## Development
 
 - The generator `cmd/viesgen` is its own Go module, so its YAML dependency
-  never reaches importers of the library. The library module depends only
-  on `golang.org/x/time`, and a root `go.work` ties the two together for
-  development.
+  never reaches importers of the library. At runtime the library depends only
+  on `golang.org/x/time` (`pgregory.net/rapid` is used only in tests), and a
+  root `go.work` ties the two modules together for development.
 - `task gen` regenerates `gen_*.go` from the vendored spec (a golden test
   fails if the committed files drift).
 - `task test` runs vet and `-race` tests for both modules.

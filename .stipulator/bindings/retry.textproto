@@ -130,3 +130,23 @@ bindings {
   role: BINDING_ROLE_IMPLEMENTS
   shape_hash: "be5419884fd3128a2af821d97ea9bb8c483bc4d7e0e65aea18b0c907669bc735"
 }
+
+bindings {
+  requirement_id: "REQ-retry"
+  content_hash: "c61e9008bdffb49d2655a8dcf8ebe70d9a700d306effde406c222fafccff37e5"
+  source_hash: "cf388e7d6c68893b0f4590d7f6b034840b51279b443c807c9d819826447893f7"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyBackoffDelayBounds"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "184cd9776529c499e2ed14e254d779b05f91e4757f3004275d6c7bc6ccbafab5"
+}
+
+bindings {
+  requirement_id: "REQ-retry"
+  content_hash: "c61e9008bdffb49d2655a8dcf8ebe70d9a700d306effde406c222fafccff37e5"
+  source_hash: "cf388e7d6c68893b0f4590d7f6b034840b51279b443c807c9d819826447893f7"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyClientCacheStateMachine"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "d0d3b11114cc231e13e76cbb06a37cba3b285e28920d3453d6f520273ac84de8"
+}

@@ -179,12 +179,11 @@ func (c *Client) doJSON(ctx context.Context, method, path string, body []byte) (
 
 // wireEnvelope is the failure shape of CommonResponse as the service sends
 // it on any status (200, 400, 500): {"actionSucceed": false,
-// "errorWrappers": [...]}. ActionSucceed is a pointer because successful
-// response bodies omit actionSucceed, and ErrorWrappers stays raw during
-// envelope detection so a malformed errorWrappers value cannot mask an
-// explicit actionSucceed: false failure.
+// "errorWrappers": [...]}. Both fields stay raw during envelope detection so
+// malformed sibling or duplicate values cannot mask an explicit
+// actionSucceed: false failure.
 type wireEnvelope struct {
-	ActionSucceed *bool           `json:"actionSucceed"`
+	ActionSucceed json.RawMessage `json:"actionSucceed"`
 	ErrorWrappers json.RawMessage `json:"errorWrappers"`
 }
 
@@ -236,27 +235,29 @@ func (c *Client) doOnce(ctx context.Context, method, path string, body []byte) (
 	// and 500 alike, so envelope detection runs before the status check.
 	var env wireEnvelope
 	if err := json.Unmarshal(data, &env); err == nil &&
-		env.ActionSucceed != nil && !*env.ActionSucceed {
+		bytes.Equal(bytes.TrimSpace(env.ActionSucceed), []byte("false")) {
 		se := &ServiceError{Code: "UNKNOWN"}
 		var rawWrappers []json.RawMessage
-		if len(env.ErrorWrappers) > 0 && json.Unmarshal(env.ErrorWrappers, &rawWrappers) == nil {
-			var fallbackMsg string
+		if json.Unmarshal(env.ErrorWrappers, &rawWrappers) == nil {
 			for _, raw := range rawWrappers {
-				var ew ErrorWrapper
+				var ew struct {
+					Error   json.RawMessage `json:"error"`
+					Message json.RawMessage `json:"message"`
+				}
 				if json.Unmarshal(raw, &ew) != nil {
 					continue
 				}
-				if strings.TrimSpace(ew.Error) != "" {
-					se.Code = ew.Error
-					se.Message = ew.Message
+				var msg string
+				_ = json.Unmarshal(ew.Message, &msg)
+				var code string
+				if json.Unmarshal(ew.Error, &code) == nil && strings.TrimSpace(code) != "" {
+					se.Code = code
+					se.Message = msg
 					break
 				}
-				if fallbackMsg == "" && ew.Message != "" {
-					fallbackMsg = ew.Message
+				if se.Message == "" {
+					se.Message = msg
 				}
-			}
-			if se.Code == "UNKNOWN" && se.Message == "" {
-				se.Message = fallbackMsg
 			}
 		}
 		return nil, se
@@ -295,19 +296,25 @@ func (r *CheckVATResponse) unmarshalWire(data []byte) error {
 // incomplete HTTP 200 JSON payloads from synthesizing Available == false.
 func (r *StatusInformationResponse) unmarshalWire(data []byte) error {
 	var wire struct {
-		StatusInformationResponse
-		VOW *struct {
-			Available *bool `json:"available"`
-		} `json:"vow"`
+		VOW       json.RawMessage `json:"vow"`
+		Countries []CountryStatus `json:"countries"`
 	}
 	if err := json.Unmarshal(data, &wire); err != nil {
 		return err
 	}
-	if wire.VOW == nil || wire.VOW.Available == nil {
+	var vow struct {
+		Available *bool `json:"available"`
+	}
+	if err := json.Unmarshal(wire.VOW, &vow); err != nil {
+		return err
+	}
+	if vow.Available == nil {
 		return errors.New(`missing required field "vow.available"`)
 	}
-	*r = wire.StatusInformationResponse
-	r.VOW.Available = *wire.VOW.Available
+	var out StatusInformationResponse
+	out.VOW.Available = *vow.Available
+	out.Countries = wire.Countries
+	*r = out
 	return nil
 }
 

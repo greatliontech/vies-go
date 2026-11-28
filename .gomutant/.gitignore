@@ -1,0 +1,3 @@
+*.campaign
+*.lock
+mcp.log*

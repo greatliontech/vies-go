@@ -40,3 +40,13 @@ bindings {
   role: BINDING_ROLE_TESTS
   shape_hash: "654157debea38626beff1a243984a0a6defc94e966929af49ab21ef8743ee651"
 }
+
+bindings {
+  requirement_id: "REQ-consultation"
+  content_hash: "3090b8f888581c5dd37c63a7231591eaf4aa97947599576061176e34cbe9aaf6"
+  source_hash: "fbb299056ffc37c1a07db5380711f6927b21a456e1bbb2f94bb24feec83d5d6a"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyNormalizeVATNumberInvalidRejection"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "25bebf5e5f2c71739d0efa9d90d3b032f247c812f767c8a6b5d1815e29a676fa"
+}

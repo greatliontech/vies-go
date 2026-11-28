@@ -60,3 +60,13 @@ bindings {
   role: BINDING_ROLE_TESTS
   shape_hash: "4ddacf2b1d073bad21320bc1cd5327e22e0c5a3cfea8318b55624c34e334c5b4"
 }
+
+bindings {
+  requirement_id: "REQ-failure-not-verdict"
+  content_hash: "f1be050a1b0593dd2a4a2374ce530efc013f2295289b811b8492b35446e3d0cd"
+  source_hash: "22ecde51bceec3aa1f318cdfadc1c4d5491c3f45354399a77dfc165c98c54c59"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyHTTP200MissingDiscriminatorFailsClosed"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "7af25cc530789181e39c0619be14c84fe79b464b94e5951995bdb3f6e0ca0999"
+}

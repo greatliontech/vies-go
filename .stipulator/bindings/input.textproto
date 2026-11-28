@@ -50,3 +50,33 @@ bindings {
   role: BINDING_ROLE_TESTS
   shape_hash: "eebdb53325a7674aad08c5a9c6f24dc4cb617b0de30af0b309aff4ac957a17ff"
 }
+
+bindings {
+  requirement_id: "REQ-input-normalization"
+  content_hash: "7a4be2a6396fffb7a96c55b91d1ce305e39521520f0de17e704c229ae2a39798"
+  source_hash: "48b7bed277ff48d79ffda0c0e2ff941fe2438e68fb20ce48b33df6a3256a9b53"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyNormalizeVATNumberIdempotence"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "d5c7ae3acbaa91dac51fbc83d3c1e08ba1e89f4959e09aa36fd912462f271004"
+}
+
+bindings {
+  requirement_id: "REQ-input-normalization"
+  content_hash: "7a4be2a6396fffb7a96c55b91d1ce305e39521520f0de17e704c229ae2a39798"
+  source_hash: "48b7bed277ff48d79ffda0c0e2ff941fe2438e68fb20ce48b33df6a3256a9b53"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyNormalizeVATNumberSeparatorAndPrefixInvariance"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "6efe2de7f7d1bb53320b9050303fdc9209093757d4ed6390132cc393029ff92c"
+}
+
+bindings {
+  requirement_id: "REQ-input-normalization"
+  content_hash: "7a4be2a6396fffb7a96c55b91d1ce305e39521520f0de17e704c229ae2a39798"
+  source_hash: "48b7bed277ff48d79ffda0c0e2ff941fe2438e68fb20ce48b33df6a3256a9b53"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyNormalizeVATNumberInvalidRejection"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "25bebf5e5f2c71739d0efa9d90d3b032f247c812f767c8a6b5d1815e29a676fa"
+}

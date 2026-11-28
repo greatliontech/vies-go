@@ -3,8 +3,8 @@
 
 bindings {
   requirement_id: "REQ-http-error"
-  content_hash: "9f26459293d4ed2860ef9beaebc2ff6d8b3b41235561f4b7fb39349b63ceaf71"
-  source_hash: "02a1279da7d0118fc52414616079e33c21d1e06d5ca799096e0dfab3d6689eef"
+  content_hash: "2e1bd821d0f49ca10e57663487e74e2dad4d09c4dcd842c0de24a8828ccf697f"
+  source_hash: "762a065f2aad905c325908bc76be03d243d904ff9fe4f6774f469324cf24de83"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.Client.doOnce"
   role: BINDING_ROLE_IMPLEMENTS
@@ -13,8 +13,8 @@ bindings {
 
 bindings {
   requirement_id: "REQ-http-error"
-  content_hash: "9f26459293d4ed2860ef9beaebc2ff6d8b3b41235561f4b7fb39349b63ceaf71"
-  source_hash: "02a1279da7d0118fc52414616079e33c21d1e06d5ca799096e0dfab3d6689eef"
+  content_hash: "2e1bd821d0f49ca10e57663487e74e2dad4d09c4dcd842c0de24a8828ccf697f"
+  source_hash: "762a065f2aad905c325908bc76be03d243d904ff9fe4f6774f469324cf24de83"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestHTTP4xxNotRetried"
   role: BINDING_ROLE_TESTS
@@ -23,10 +23,20 @@ bindings {
 
 bindings {
   requirement_id: "REQ-http-error"
-  content_hash: "9f26459293d4ed2860ef9beaebc2ff6d8b3b41235561f4b7fb39349b63ceaf71"
-  source_hash: "02a1279da7d0118fc52414616079e33c21d1e06d5ca799096e0dfab3d6689eef"
+  content_hash: "2e1bd821d0f49ca10e57663487e74e2dad4d09c4dcd842c0de24a8828ccf697f"
+  source_hash: "762a065f2aad905c325908bc76be03d243d904ff9fe4f6774f469324cf24de83"
   backend: "go"
   symbol: "github.com/greatliontech/vies-go.TestHTTPErrorBodyCappedAt4KiB"
   role: BINDING_ROLE_TESTS
   shape_hash: "679b29f5625be2a593f13d719498506e41ddc2cf816d3bbde96fd307586b2334"
+}
+
+bindings {
+  requirement_id: "REQ-http-error"
+  content_hash: "2e1bd821d0f49ca10e57663487e74e2dad4d09c4dcd842c0de24a8828ccf697f"
+  source_hash: "762a065f2aad905c325908bc76be03d243d904ff9fe4f6774f469324cf24de83"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyHTTPErrorClassificationAndBodyCap"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "d6b4034571e2daa281d15c2d5b8a0df2d5492292769fa580468449537d77fdbf"
 }

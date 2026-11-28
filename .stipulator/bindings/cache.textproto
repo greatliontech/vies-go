@@ -100,3 +100,53 @@ bindings {
   role: BINDING_ROLE_TESTS
   shape_hash: "359d07d0fe4312c59abf0cc766727d5a805c852c29658ff533628e3f71eac710"
 }
+
+bindings {
+  requirement_id: "REQ-cache"
+  content_hash: "c83dfd4c864cf57f8433d06b1e55d72035efb4856b07a5dc9a972cd31967a542"
+  source_hash: "7eda52162c5da876b4fac1a5ea6e22bfc863a2488ed602c71474ac18cf23e01a"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyClientCacheStateMachine"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "d0d3b11114cc231e13e76cbb06a37cba3b285e28920d3453d6f520273ac84de8"
+}
+
+bindings {
+  requirement_id: "REQ-cache-expiry"
+  content_hash: "9f9aae32231101dddffafbfdfb6d073785e80ce0045c4580f5c0a098f3895798"
+  source_hash: "ff0d400674df67acecd609183d1094621cd86784c23731833421ea1d64ffe0ab"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyClientCacheStateMachine"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "d0d3b11114cc231e13e76cbb06a37cba3b285e28920d3453d6f520273ac84de8"
+}
+
+bindings {
+  requirement_id: "REQ-cache-no-failures"
+  content_hash: "eaa9e0cedc4da0e25a639a9f1ed8430766e9c097a30d0e4ca587735f1d180f61"
+  source_hash: "7ae63429d78d6a1e63c8a0c3126adf81a226c4d5d9d98e704fd2fdfd2f6b3235"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyClientCacheStateMachine"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "d0d3b11114cc231e13e76cbb06a37cba3b285e28920d3453d6f520273ac84de8"
+}
+
+bindings {
+  requirement_id: "REQ-cache-raw-bypass"
+  content_hash: "91117b2c39e8bdcde5dadb3059035b59883e197a09bc26db407a7bd1ce71d22c"
+  source_hash: "308eb823e50713e5918f71797f67b00b13867726ea6d16abdfde7aba2a5c6cdb"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyClientCacheStateMachine"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "d0d3b11114cc231e13e76cbb06a37cba3b285e28920d3453d6f520273ac84de8"
+}
+
+bindings {
+  requirement_id: "REQ-cache-raw-bypass"
+  content_hash: "91117b2c39e8bdcde5dadb3059035b59883e197a09bc26db407a7bd1ce71d22c"
+  source_hash: "308eb823e50713e5918f71797f67b00b13867726ea6d16abdfde7aba2a5c6cdb"
+  backend: "go"
+  symbol: "github.com/greatliontech/vies-go.TestPropertyConcurrentClientIsolation"
+  role: BINDING_ROLE_TESTS
+  shape_hash: "fb40d9f8de2f562bbedb6fa3eed196eab8cbd80021f0ba2847259660c283273f"
+}

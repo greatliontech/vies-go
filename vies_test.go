@@ -129,6 +129,7 @@ func TestMissingRequiredFieldsFailClosed(t *testing.T) {
 		`{"vow":null}`,
 		`{"vow":{}}`,
 		`{"vow":{"available":null}}`,
+		`{"vow":{"available":true},"vow":{}}`,
 		`null`,
 	}
 
@@ -208,14 +209,22 @@ func TestEnvelopeEmptyErrorWrappersUsesUnknownCode(t *testing.T) {
 		// Malformed errorWrappers object alongside "valid": false must still
 		// surface as *ServiceError and never fall through to CheckVATResponse!
 		{`{"valid": false, "actionSucceed": false, "errorWrappers": {"error": "MS_UNAVAILABLE"}}`, "UNKNOWN", ""},
-		// Valid first wrapper survives a malformed trailing element.
+		// An earlier malformed duplicate actionSucceed key must not mask a
+		// final actionSucceed: false failure alongside "valid": true.
+		{`{"actionSucceed": "bad", "actionSucceed": false, "valid": true, "errorWrappers": [{"error": "MS_UNAVAILABLE", "message": "down"}]}`, "MS_UNAVAILABLE", "down"},
+		// Valid first wrapper survives a malformed trailing element or non-string message.
 		{`{"actionSucceed": false, "errorWrappers": [{"error": "INVALID_INPUT", "message": "bad"}, 123]}`, "INVALID_INPUT", "bad"},
+		{`{"actionSucceed": false, "errorWrappers": [{"error": "MS_UNAVAILABLE", "message": 123}]}`, "MS_UNAVAILABLE", ""},
+		{`{"actionSucceed": false, "errorWrappers": [{"error": 123, "error": "MS_UNAVAILABLE", "message": "down"}]}`, "MS_UNAVAILABLE", "down"},
+		{`{"actionSucceed": false, "errorWrappers": [{"error": 123, "message": "m1"}, {"error": "MS_UNAVAILABLE", "message": "down"}]}`, "MS_UNAVAILABLE", "down"},
+		{`{"actionSucceed": false, "errorWrappers": [{"error": 123, "message": "m1"}]}`, "UNKNOWN", "m1"},
 		// Non-empty code in a later wrapper wins over an earlier code-less wrapper,
 		// and non-blank codes are preserved verbatim while whitespace-only is blank.
 		{`{"actionSucceed": false, "errorWrappers": [{"message": "m1"}, {"error": "MS_UNAVAILABLE", "message": "down"}]}`, "MS_UNAVAILABLE", "down"},
+		{`{"actionSucceed": false, "errorWrappers": [{"message": "m1"}, {"error": "MS_UNAVAILABLE"}]}`, "MS_UNAVAILABLE", ""},
 		{`{"actionSucceed": false, "errorWrappers": [{"error": "   "}, {"error": " VOW-ERR-1 ", "message": "verbatim"}]}`, " VOW-ERR-1 ", "verbatim"},
 		// When no wrapper carries a code, keep UNKNOWN and the first non-empty message.
-		{`{"actionSucceed": false, "errorWrappers": [123, {"message": "m1"}, {"message": "m2"}]}`, "UNKNOWN", "m1"},
+		{`{"actionSucceed": false, "errorWrappers": [123, {}, {"message": "m1"}, {"message": "m2"}]}`, "UNKNOWN", "m1"},
 	}
 
 	for _, tt := range tests {
@@ -465,30 +474,12 @@ func TestEnvelopeOnNon200Status(t *testing.T) {
 }
 
 func TestServiceErrorClassification(t *testing.T) {
-	tests := []struct {
-		code      string
-		sentinel  error // nil when the code must match none of the package sentinels
-		transient bool
-	}{
-		{"INVALID_INPUT", ErrInvalidInput, false},
-		{"INVALID_REQUESTER_INFO", ErrInvalidRequester, false},
-		{"VOW-ERR-1", nil, false},
-		{"VOW-ERR-2600", nil, false},
-		{"UNKNOWN", nil, false},
-		{"MS_UNAVAILABLE", ErrMSUnavailable, true},
-		{"SERVICE_UNAVAILABLE", ErrServiceUnavailable, true},
-		{"TIMEOUT", ErrTimeout, true},
-		{"IP_BLOCKED", ErrIPBlocked, false},
-		{"VAT_BLOCKED", ErrVATBlocked, false},
-		{"GLOBAL_MAX_CONCURRENT_REQ", ErrTooManyRequests, true},
-		{"GLOBAL_MAX_CONCURRENT_REQ_TIME", ErrTooManyRequests, true},
-		{"MS_MAX_CONCURRENT_REQ", ErrTooManyRequests, true},
-		{"MS_MAX_CONCURRENT_REQ_TIME", ErrTooManyRequests, true},
-	}
-	sentinels := []error{
-		ErrInvalidInput, ErrInvalidRequester, ErrMSUnavailable, ErrServiceUnavailable,
-		ErrTimeout, ErrIPBlocked, ErrVATBlocked, ErrTooManyRequests,
-	}
+	tests := append(knownServiceCodeSpecs(),
+		serviceCodeSpec{code: "VOW-ERR-1"},
+		serviceCodeSpec{code: "VOW-ERR-2600"},
+		serviceCodeSpec{code: "UNKNOWN"},
+	)
+	sentinels := allSentinels()
 	for _, tt := range tests {
 		se := &ServiceError{Code: tt.code}
 		if tt.sentinel != nil && !errors.Is(se, tt.sentinel) {
